@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Último Hombre (Last Man) — Juego arcade de defensa en navegador</title>
   <meta name="description" content="Aguanta el último mano a mano, lee el regate y roba el balón sin pasarte de revoluciones. Juega gratis directo en tu navegador.">
   <link rel="canonical" href="https://play.defien.de">
@@ -32,7 +33,7 @@
       flex-direction: column;
     }
 
-    /* Barra superior depurada */
+    /* Barra superior depurada (sin botón MENÚ en ninguna vista) */
     header {
       z-index: 30;
       width: 100%;
@@ -93,10 +94,11 @@
     .text-crimson { color: #ff0055; }
     .text-muted { color: #9ca3af; }
 
+    /* Controles de sesión (En escritorio viven en header; en móvil se reubican sobre el canvas dentro de main) */
     .controls-group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -107,7 +109,7 @@
       font-family: inherit;
       font-size: 11px;
       font-weight: 900;
-      padding: 4px 7px;
+      padding: 4px 8px;
       cursor: pointer;
     }
 
@@ -118,11 +120,6 @@
     .hud-btn-pause {
       border-color: #00f0ff;
       color: #00f0ff;
-    }
-
-    .hud-btn-menu {
-      border-color: #ffe600;
-      color: #ffe600;
     }
 
     .lang-switch {
@@ -138,7 +135,7 @@
       font-family: inherit;
       font-size: 11px;
       font-weight: 900;
-      padding: 3px 6px;
+      padding: 3px 7px;
       cursor: pointer;
     }
 
@@ -157,6 +154,12 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      position: relative;
+    }
+
+    /* Slot superior en móvil para los 3 controles (oculto en desktop) */
+    #mobile-top-controls-slot {
+      display: none;
     }
 
     #canvas-wrapper {
@@ -202,7 +205,7 @@
       background-size: 100% 4px;
     }
 
-    /* Controles táctiles inferiores tricolor (Amarillo, Azul, Rojo) camuflados sobre el césped */
+    /* Controles táctiles inferiores tricolor (Desktop: superpuesto discreto en la base del canvas) */
     #uh-touch-controls {
       position: absolute;
       bottom: 8px;
@@ -249,7 +252,12 @@
       backdrop-filter: blur(1px);
     }
 
-    /* Izquierda: Amarillo vibrante con texto oscuro de alto contraste */
+    .btn-key-hint {
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+    /* Izquierda: Amarillo vibrante con texto oscuro */
     .btn-left-tricolor {
       background: rgba(250, 204, 21, 0.72);
       border-color: #fef08a;
@@ -307,7 +315,7 @@
       position: absolute;
       inset: 0;
       z-index: 60;
-      background: rgba(6, 8, 18, 0.72);
+      background: rgba(6, 8, 18, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -419,18 +427,240 @@
       font-weight: 900;
     }
 
+    /* =====================================================================
+       SOLO VERSIÓN MOBILE (<= 720px):
+       - Header limpio con solo el logo/link DEFIEN.DE
+       - Los 3 controles (II PAUSA, SFX:ON, ES/EN) arriba del juego
+       - Encuadre central ampliado (~304px de ancho del canvas 440x248, sin
+         deformar píxeles y ocultando los laterales innecesarios)
+       - Los 2 paneles GUI (PUNTAJE y TARJETA) suben a las gradas (x=72..140 y x=300..368)
+       - Botonera tricolor cuadrada centrada debajo del juego
+       ===================================================================== */
     @media (max-width: 720px) {
       .hide-mobile { display: none !important; }
-      .tackle-btn { padding: 8px 4px; font-size: 11px; }
-      .modal-title { font-size: 18px; }
-      .cta-btn { font-size: 12px; padding: 10px 6px; }
+
+      header {
+        padding: 10px 12px;
+        border-bottom-width: 3px;
+      }
+
+      .hud-inner {
+        justify-content: flex-start;
+      }
+
+      #brand-reset-btn {
+        font-size: 16px;
+        gap: 7px;
+        min-height: 36px;
+        white-space: nowrap;
+      }
+
+      #brand-reset-btn svg {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      main {
+        padding: 8px 8px calc(12px + env(safe-area-inset-bottom, 0px)) 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Fila de los 3 controles encima del juego */
+      #mobile-top-controls-slot {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        flex: 0 0 auto;
+      }
+
+      #mobile-top-controls-slot .controls-group {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0;
+      }
+
+      #mobile-top-controls-slot .hud-btn {
+        flex: 1 1 0;
+        font-size: 14px;
+        padding: 10px 8px;
+        min-height: 44px;
+        border-width: 2px;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      #mobile-top-controls-slot .lang-switch {
+        flex: 0 0 auto;
+        border-width: 2px;
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+      }
+
+      #mobile-top-controls-slot .lang-btn {
+        font-size: 14px;
+        padding: 9px 13px;
+        min-height: 40px;
+      }
+
+      /* Encuadre central ampliado en móvil: muestra únicamente x = 92..348 (ancho 256px)
+         sin recortar los bordes de los paneles de las gradas y maximizando el tamaño del césped */
+      #canvas-wrapper {
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 256 / 248;
+        max-height: calc(100dvh - 226px);
+        margin: 0 auto;
+        border-width: 3px;
+        overflow: hidden;
+      }
+
+      #game-canvas {
+        position: absolute;
+        top: 0;
+        left: -35.9375%;
+        transform: none;
+        width: 171.875%; /* 440 / 256 = 1.71875 -> recorte simétrico central exacto (x = 92..348) */
+        height: 100%;
+        max-width: none;
+      }
+
+      /* Controles cuadrados compactos centrados debajo del canvas */
+      #uh-touch-controls {
+        position: static;
+        transform: none;
+        left: auto;
+        bottom: auto;
+        width: min(100%, 306px);
+        flex: 0 0 auto;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        padding-top: 0;
+      }
+
+      .tackle-btn {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        min-height: 80px;
+        max-height: 94px;
+        padding: 6px 4px;
+        font-size: 13px;
+        line-height: 1.15;
+        letter-spacing: 0.3px;
+        border-width: 3px;
+        border-radius: 4px;
+        gap: 4px;
+        box-shadow: 0 4px 0 rgba(2, 16, 8, 0.92), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .btn-key-hint {
+        font-size: 10px;
+        font-weight: 900;
+      }
+
+      .btn-left-tricolor {
+        background: rgba(250, 204, 21, 0.94);
+      }
+      .btn-slide-tricolor {
+        background: rgba(2, 132, 199, 0.94);
+      }
+      .btn-right-tricolor {
+        background: rgba(225, 29, 72, 0.94);
+      }
+
+      /* Modales centrados sobre todo el viewport móvil */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        padding: 16px;
+        background: rgba(6, 8, 18, 0.86);
+      }
+
+      .pixel-card {
+        max-width: 100%;
+        padding: 20px 16px;
+        border-width: 4px;
+      }
+
+      .pill-banner {
+        font-size: 13px;
+        padding: 5px 10px;
+        margin-bottom: 10px;
+      }
+
+      .modal-title {
+        font-size: 26px;
+        margin-bottom: 10px;
+      }
+
+      .modal-desc {
+        font-size: 14px;
+        line-height: 1.45;
+        margin-bottom: 14px;
+      }
+
+      .controls-preview {
+        gap: 8px;
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+
+      .control-cell {
+        padding: 10px 4px;
+      }
+
+      .cta-btn {
+        min-height: 52px;
+        padding: 14px 10px;
+        font-size: 16px;
+        border-width: 3px;
+      }
+
+      .cta-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .stats-grid {
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .stat-box {
+        padding: 10px 8px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+      }
+
+      .stat-val {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="hud-inner">
+    <div id="desktop-hud-inner" class="hud-inner">
       <div class="brand-group">
         <button id="brand-reset-btn" type="button">
           <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
@@ -447,9 +677,9 @@
         <span class="game-badge hide-mobile" data-i18n="gameTitle">ÚLTIMO HOMBRE</span>
       </div>
 
-      <div class="controls-group">
+      <!-- 3 controles: en desktop viven aquí a la derecha; en móvil se mueven automáticamente a #mobile-top-controls-slot -->
+      <div id="session-controls-group" class="controls-group">
         <button id="hud-pause-btn" type="button" class="hud-btn hud-btn-pause" style="display: none;" data-i18n="hudPauseBtn">II PAUSA</button>
-        <button id="hud-menu-btn" type="button" class="hud-btn hud-btn-menu" style="display: none;" data-i18n="hudMenuBtn">MENÚ</button>
         <button id="sound-toggle-btn" type="button" class="hud-btn">SFX:ON</button>
         <div class="lang-switch">
           <button id="lang-es-btn" type="button" class="lang-btn active">ES</button>
@@ -460,116 +690,119 @@
   </header>
 
   <main>
+    <!-- Espacio superior en móvil para los 3 controles (II PAUSA, SFX:ON, ES/EN) -->
+    <div id="mobile-top-controls-slot"></div>
+
     <div id="canvas-wrapper">
       <canvas id="game-canvas" width="440" height="248"></canvas>
       <div id="tension-vignette"></div>
       <div class="crt-scanlines"></div>
+    </div>
 
-      <!-- Controles Tricolor: Amarillo (Izq), Azul (Barrida), Rojo (Der) -->
-      <div id="uh-touch-controls">
-        <button id="uh-btn-left" type="button" class="arcade-btn tackle-btn btn-left-tricolor">
-          <span>[A / IZQ]</span>
-          <span data-i18n="btnLeft">PIERNA IZQ</span>
-        </button>
-        <button id="uh-btn-slide" type="button" class="arcade-btn tackle-btn btn-slide-tricolor">
-          <span>[S / ESPACIO]</span>
-          <span data-i18n="btnSlide">BARRIDA</span>
-        </button>
-        <button id="uh-btn-right" type="button" class="arcade-btn tackle-btn btn-right-tricolor">
-          <span>[D / DER]</span>
-          <span data-i18n="btnRight">PIERNA DER</span>
+    <!-- Controles Tricolor: en desktop flotan en la base del canvas, en móvil ocupan la zona inferior cuadrada sin tapar el juego -->
+    <div id="uh-touch-controls">
+      <button id="uh-btn-left" type="button" class="arcade-btn tackle-btn btn-left-tricolor">
+        <span class="btn-key-hint">[A / IZQ]</span>
+        <span data-i18n="btnLeft">PIERNA IZQ</span>
+      </button>
+      <button id="uh-btn-slide" type="button" class="arcade-btn tackle-btn btn-slide-tricolor">
+        <span class="btn-key-hint">[S / ESPACIO]</span>
+        <span data-i18n="btnSlide">BARRIDA</span>
+      </button>
+      <button id="uh-btn-right" type="button" class="arcade-btn tackle-btn btn-right-tricolor">
+        <span class="btn-key-hint">[D / DER]</span>
+        <span data-i18n="btnRight">PIERNA DER</span>
+      </button>
+    </div>
+
+    <!-- Pantalla de Inicio -->
+    <div id="start-overlay" class="modal-backdrop">
+      <div class="pixel-card">
+        <div class="pill-banner">★ PLAY.DEFIEN.DE ★</div>
+        <h1 class="modal-title" data-i18n="gameTitle">ÚLTIMO HOMBRE</h1>
+        <p class="modal-desc" data-i18n="briefingDesc">
+          Aguanta el último mano a mano, lee el regate y roba el balón sin pasarte de revoluciones.
+        </p>
+        <div class="controls-preview">
+          <div class="control-cell" style="border-color:#facc15">
+            <div class="text-gold">[A] / [IZQ]</div>
+            <div data-i18n="btnLeft">PIERNA IZQ</div>
+          </div>
+          <div class="control-cell" style="border-color:#0284c7">
+            <div class="text-cyan">[S] / [ESP]</div>
+            <div data-i18n="btnSlide">BARRIDA</div>
+          </div>
+          <div class="control-cell" style="border-color:#e11d48">
+            <div class="text-crimson">[D] / [DER]</div>
+            <div data-i18n="btnRight">PIERNA DER</div>
+          </div>
+        </div>
+        <button id="start-match-btn" type="button" class="arcade-btn cta-btn cta-lime" data-i18n="kickOffBtn">
+          ► SALTAR AL CÉSPED
         </button>
       </div>
+    </div>
 
-      <!-- Pantalla de Inicio -->
-      <div id="start-overlay" class="modal-backdrop">
-        <div class="pixel-card">
-          <div class="pill-banner">★ PLAY.DEFIEN.DE ★</div>
-          <h1 class="modal-title" data-i18n="gameTitle">ÚLTIMO HOMBRE</h1>
-          <p class="modal-desc" data-i18n="briefingDesc">
-            Aguanta el último mano a mano, lee el regate y roba el balón sin pasarte de revoluciones.
-          </p>
-          <div class="controls-preview">
-            <div class="control-cell" style="border-color:#facc15">
-              <div class="text-gold">[A] / [IZQ]</div>
-              <div data-i18n="btnLeft">PIERNA IZQ</div>
-            </div>
-            <div class="control-cell" style="border-color:#0284c7">
-              <div class="text-cyan">[S] / [ESP]</div>
-              <div data-i18n="btnSlide">BARRIDA</div>
-            </div>
-            <div class="control-cell" style="border-color:#e11d48">
-              <div class="text-crimson">[D] / [DER]</div>
-              <div data-i18n="btnRight">PIERNA DER</div>
-            </div>
-          </div>
-          <button id="start-match-btn" type="button" class="arcade-btn cta-btn cta-lime" data-i18n="kickOffBtn">
-            ► SALTAR AL CÉSPED
+    <!-- Menú de Pausa -->
+    <div id="pause-overlay" class="modal-backdrop" style="display: none;">
+      <div class="pixel-card" style="border-color:#00f0ff; max-width: 390px;">
+        <div class="pill-banner" style="background:#0284c7;">II PARTIDO DETENIDO</div>
+        <h2 class="modal-title" style="color:#00f0ff;" data-i18n="pauseTitle">JUEGO EN PAUSA</h2>
+        <p class="modal-desc" style="color:#e5e7eb;" data-i18n="pauseDesc">
+          Tómate un respiro táctico antes de volver a defender el área.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px; width:100%;">
+          <button id="resume-match-btn" type="button" class="arcade-btn cta-btn cta-lime" data-i18n="resumeBtn">
+            ► REANUDAR PARTIDO [P / ESC]
+          </button>
+          <button id="pause-restart-btn" type="button" class="arcade-btn cta-btn cta-cyan" data-i18n="restartBtn">
+            ↻ REINICIAR PARTIDO
+          </button>
+          <button id="pause-exit-btn" type="button" class="arcade-btn cta-btn cta-gold" data-i18n="exitMenuBtn">
+            ⌂ SALIR AL MENÚ
           </button>
         </div>
       </div>
+    </div>
 
-      <!-- Menú de Pausa -->
-      <div id="pause-overlay" class="modal-backdrop" style="display: none;">
-        <div class="pixel-card" style="border-color:#00f0ff; max-width: 390px;">
-          <div class="pill-banner" style="background:#0284c7;">II PARTIDO DETENIDO</div>
-          <h2 class="modal-title" style="color:#00f0ff;" data-i18n="pauseTitle">JUEGO EN PAUSA</h2>
-          <p class="modal-desc" style="color:#e5e7eb;" data-i18n="pauseDesc">
-            Tómate un respiro táctico antes de volver a defender el área.
-          </p>
-          <div style="display:flex; flex-direction:column; gap:8px; width:100%;">
-            <button id="resume-match-btn" type="button" class="arcade-btn cta-btn cta-lime" data-i18n="resumeBtn">
-              ► REANUDAR PARTIDO [P / ESC]
-            </button>
-            <button id="pause-restart-btn" type="button" class="arcade-btn cta-btn cta-cyan" data-i18n="restartBtn">
-              ↻ REINICIAR PARTIDO
-            </button>
-            <button id="pause-exit-btn" type="button" class="arcade-btn cta-btn cta-gold" data-i18n="exitMenuBtn">
-              ⌂ SALIR AL MENÚ
-            </button>
+    <!-- Pantalla de Fin de Partido -->
+    <div id="gameover-overlay" class="modal-backdrop" style="display: none;">
+      <div class="pixel-card pixel-card-crimson">
+        <div class="pill-banner" style="background:#ff003c">
+          <span id="gameover-tag">GOL RIVAL</span>
+        </div>
+        <h2 id="gameover-title" class="modal-title" data-i18n="matchOverTitle">DEFENSA SUPERADA</h2>
+        <p id="gameover-reason" class="modal-desc" style="color:#e5e7eb">
+          El atacante definió mano a mano.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="finalScoreLabel">PUNTOS</span>
+            <span id="go-score" class="stat-val">00000</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="bestTacklesLabel">RÉCORD</span>
+            <span id="go-best-tackles" class="stat-val text-gold">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="bestStreakShort">MEJOR RACHA</span>
+            <span id="go-streak" class="stat-val text-lime">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" data-i18n="precShort">PRECISIÓN</span>
+            <span id="go-precision" class="stat-val text-cyan">0%</span>
           </div>
         </div>
-      </div>
-
-      <!-- Pantalla de Fin de Partido -->
-      <div id="gameover-overlay" class="modal-backdrop" style="display: none;">
-        <div class="pixel-card pixel-card-crimson">
-          <div class="pill-banner" style="background:#ff003c">
-            <span id="gameover-tag">GOL RIVAL</span>
-          </div>
-          <h2 id="gameover-title" class="modal-title" data-i18n="matchOverTitle">DEFENSA SUPERADA</h2>
-          <p id="gameover-reason" class="modal-desc" style="color:#e5e7eb">
-            El atacante definió mano a mano.
-          </p>
-          <div class="stats-grid">
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="finalScoreLabel">PUNTOS</span>
-              <span id="go-score" class="stat-val">00000</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="bestTacklesLabel">RÉCORD</span>
-              <span id="go-best-tackles" class="stat-val text-gold">0</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="bestStreakShort">MEJOR RACHA</span>
-              <span id="go-streak" class="stat-val text-lime">0</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label" data-i18n="precShort">PRECISIÓN</span>
-              <span id="go-precision" class="stat-val text-cyan">0%</span>
-            </div>
-          </div>
-          <div id="new-record-badge" style="display:none; background:#ffe600; color:#060812; font-weight:900; font-size:12px; padding:5px; margin-bottom:10px; border:2px solid #fff;">
-            ★ <span data-i18n="newRecordText">¡NUEVO RÉCORD!</span> ★
-          </div>
-          <div class="cta-row">
-            <button id="retry-match-btn" type="button" class="arcade-btn cta-btn cta-cyan" data-i18n="retryBtn">
-              ↻ REVANCHA
-            </button>
-            <button id="exit-menu-btn" type="button" class="arcade-btn cta-btn cta-gold" data-i18n="exitMenuBtn">
-              ⌂ SALIR AL MENÚ
-            </button>
-          </div>
+        <div id="new-record-badge" style="display:none; background:#ffe600; color:#060812; font-weight:900; font-size:13px; padding:6px; margin-bottom:10px; border:2px solid #fff;">
+          ★ <span data-i18n="newRecordText">¡NUEVO RÉCORD!</span> ★
+        </div>
+        <div class="cta-row">
+          <button id="retry-match-btn" type="button" class="arcade-btn cta-btn cta-cyan" data-i18n="retryBtn">
+            ↻ REVANCHA
+          </button>
+          <button id="exit-menu-btn" type="button" class="arcade-btn cta-btn cta-gold" data-i18n="exitMenuBtn">
+            ⌂ SALIR AL MENÚ
+          </button>
         </div>
       </div>
     </div>
@@ -582,7 +815,6 @@
         precShort: 'PRECISIÓN',
         bestStreakShort: 'MEJOR RACHA',
         hudPauseBtn: 'II PAUSA',
-        hudMenuBtn: 'MENÚ',
         pauseTitle: 'JUEGO EN PAUSA',
         pauseDesc: 'Tómate un respiro táctico antes de volver a defender el área.',
         resumeBtn: '► REANUDAR PARTIDO [P / ESC]',
@@ -619,7 +851,6 @@
         reasonTwoYellows: 'Expulsado por acumulación de amarillas.',
         reasonPenalty: 'Barrida a destiempo dentro del área grande.',
         reasonGoal: 'Superó el área y definió mano a mano.',
-        speedUpToast: '¡VELOCIDAD +8%!',
         farWhiffToast: '¡BARRIDA AL VACÍO!',
         exhaustedToast: '¡CANSADO! DESCANSANDO 3.0S',
         recoveredToast: '¡ENERGÍA RECUPERADA!',
@@ -631,6 +862,8 @@
         sideYellowSub: 'OJO ROJA',
         sideYellowFlash: '1ª AMARILLA',
         sideTiredTitle: 'CANSADO',
+        sideTacklesTitle: 'BARRIDAS',
+        sideTacklesSub: 'EXITOSAS',
         skillElastica: 'LA ELÁSTICA',
         skillRabona: 'LA RABONA',
         skillBicicleta: 'BICICLETA',
@@ -648,7 +881,6 @@
         precShort: 'PRECISION',
         bestStreakShort: 'BEST STREAK',
         hudPauseBtn: 'II PAUSE',
-        hudMenuBtn: 'MENU',
         pauseTitle: 'GAME PAUSED',
         pauseDesc: 'Take a tactical breather before defending the penalty box.',
         resumeBtn: '► RESUME MATCH [P / ESC]',
@@ -685,7 +917,6 @@
         reasonTwoYellows: 'Sent off after two yellow cards.',
         reasonPenalty: 'Reckless slide tackle inside the box.',
         reasonGoal: 'Passed the box line and scored 1v1.',
-        speedUpToast: 'PACE +8%!',
         farWhiffToast: 'EARLY SLIDE WHIFF!',
         exhaustedToast: 'EXHAUSTED! RESTING 3.0S',
         recoveredToast: 'STAMINA RECOVERED!',
@@ -697,6 +928,8 @@
         sideYellowSub: 'CAREFUL RED',
         sideYellowFlash: '1ST YELLOW',
         sideTiredTitle: 'TIRED',
+        sideTacklesTitle: 'TACKLES',
+        sideTacklesSub: 'WON',
         skillElastica: 'FLIP-FLAP (ELÁSTICA)',
         skillRabona: 'RABONA FLICK',
         skillBicicleta: 'STEPOVERS (BICICLETA)',
@@ -839,7 +1072,7 @@
       }
 
       playCrowdRoar() {
-        if (this.muted || !this.ctx) return;
+        if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
         try {
           const now = this.ctx.currentTime;
           const dur = 0.55;
@@ -869,7 +1102,7 @@
       }
 
       playSlideTurf() {
-        if (this.muted || !this.ctx) return;
+        if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
         try {
           const now = this.ctx.currentTime;
           const bufSize = Math.floor(this.ctx.sampleRate * 0.22);
@@ -1042,7 +1275,6 @@
         }
       },
 
-      /* Fuente geométrica limpia con sombra proyectada simple de 1px (sin empastado) */
       drawCrispSideText(ctx, text, x, y, color, sizePx = 8, align = 'center') {
         const str = String(text || '').toUpperCase();
         const tx = Math.round(x);
@@ -1220,7 +1452,6 @@
           this.rect(ctx, tx - px(2), headY + px(7), px(4), Math.max(1, px(2)), '#451a03');
         }
 
-        // Placa diegética compacta con dorsal + 1 palabra reconocible encima de la cabeza
         if (overheadTag) {
           const word = String(overheadTag || '').trim().toUpperCase();
           const fontSize = s < 0.45 ? 6 : (s < 0.78 ? 7 : 8);
@@ -1231,7 +1462,7 @@
 
           const plateW = Math.max(30, textW + 8);
           const plateH = fontSize + 4;
-          const plateX = Math.max(4, Math.min(436 - plateW, tx - Math.floor(plateW / 2)));
+          const plateX = Math.max(72, Math.min(368 - plateW, tx - Math.floor(plateW / 2)));
           const plateY = Math.max(29, headY - plateH - Math.max(3, px(4)));
           const accentColor = arch.numberColor === '#060812' ? arch.jerseyPrimary : (arch.numberColor || '#ffe600');
 
@@ -1343,7 +1574,6 @@
         }
       },
 
-      /* Cartulina amarilla pixel-art 16-bit levantada por la mano del árbitro */
       drawRefereeYellowCard(ctx, cx, cy, scale = 1.0, active = true, flashPhase = 0) {
         const s = scale;
         const cw = Math.round(13 * s);
@@ -1393,7 +1623,6 @@
         this.W = 440;
         this.H = 248;
 
-        // Proyección Hiperbólica 3D Real (1/z) sin franjas vacías
         this.VP_X = 220;
         this.HORIZON_Y = 112;
         this.FOCAL = 148;
@@ -1409,10 +1638,8 @@
         this.PITCH_Z_FAR = this.Z_FAR - this.TRACK_RUNOFF - this.TRACK_WIDTH;
         this.BOX_LINE_T = 0.165;
 
-        // Barridas libres a distancia (t > 0.36) sin expulsión
         this.FAR_SLIDE_MAX_T = 0.36;
 
-        // Sistema de fatiga tras 5 acciones rápidas en ventana de 4.5s -> 3.0s de descanso
         this.MAX_RAPID_ACTIONS = 5;
         this.RAPID_WINDOW_SEC = 4.5;
         this.EXHAUST_DURATION_SEC = 3.0;
@@ -1444,13 +1671,11 @@
         this.shakeTimer = 0;
         this.flashColor = '#00e639';
         this.flashAlpha = 0;
-        this.callout = null;
         this.particles = [];
         this.ballTrail = [];
 
         this.boots = { action: null, anim: 0 };
 
-        // 5 estrellas rivales con dorsal + 1 palabra reconocible
         this.archetypes = [
           {
             id: 'pulga',
@@ -1559,12 +1784,31 @@
         this.stadiumFans = this.generateStadiumFans();
 
         this.spawnAttacker(true);
+        this.syncControlsPlacement();
         this.bindEvents();
         this.applyLanguage();
-        this.refreshHUD();
 
         this.lastTime = performance.now();
         requestAnimationFrame((t) => this.loop(t));
+      }
+
+      /* Ubica los 3 controles (II PAUSA, SFX:ON, ES/EN) arriba del juego en móvil y en el header en computadora */
+      syncControlsPlacement() {
+        const controlsGroup = document.getElementById('session-controls-group');
+        const mobileSlot = document.getElementById('mobile-top-controls-slot');
+        const desktopHud = document.getElementById('desktop-hud-inner');
+        if (!controlsGroup || !mobileSlot || !desktopHud) return;
+
+        const isMobile = window.innerWidth <= 720;
+        if (isMobile) {
+          if (controlsGroup.parentElement !== mobileSlot) {
+            mobileSlot.appendChild(controlsGroup);
+          }
+        } else {
+          if (controlsGroup.parentElement !== desktopHud) {
+            desktopHud.appendChild(controlsGroup);
+          }
+        }
       }
 
       loadRecords() {
@@ -1638,7 +1882,6 @@
         };
       }
 
-      /* Proyección Hiperbólica 3D Real (1/z) desde coordenadas del mundo (wx, wz) */
       projectWorld(wx, wz) {
         const z = Math.max(40, wz);
         const persp = this.FOCAL / z;
@@ -1648,13 +1891,11 @@
         return { x: sx, y: sy, scale, persp };
       }
 
-      /* Escala realista del jugador para que al salir en t=1.0 concuerde con el arco del fondo (~18-20px) */
       getAttackerVisualScale(t) {
         const clampedT = Math.max(0, Math.min(1, t));
         return 0.22 + Math.pow(1 - clampedT, 1.38) * 1.15;
       }
 
-      /* Proyección normalizada sobre el terreno de juego: x in [-1, 1], t in [0, 1] */
       project(x, t) {
         const safeT = Math.max(-0.08, Math.min(1.05, t));
         const wz = this.PITCH_Z_NEAR + safeT * (this.PITCH_Z_FAR - this.PITCH_Z_NEAR);
@@ -1663,6 +1904,8 @@
       }
 
       bindEvents() {
+        window.addEventListener('resize', () => this.syncControlsPlacement());
+
         const startBtn = document.getElementById('start-match-btn');
         const retryBtn = document.getElementById('retry-match-btn');
         const exitMenuBtn = document.getElementById('exit-menu-btn');
@@ -1670,7 +1913,6 @@
         const resumeBtn = document.getElementById('resume-match-btn');
         const pauseRestartBtn = document.getElementById('pause-restart-btn');
         const pauseExitBtn = document.getElementById('pause-exit-btn');
-        const hudMenuBtn = document.getElementById('hud-menu-btn');
         const brandBtn = document.getElementById('brand-reset-btn');
         const soundBtn = document.getElementById('sound-toggle-btn');
         const esBtn = document.getElementById('lang-es-btn');
@@ -1714,7 +1956,6 @@
         if (resumeBtn) resumeBtn.addEventListener('click', togglePauseAction);
         if (pauseRestartBtn) pauseRestartBtn.addEventListener('click', launchMatch);
         if (pauseExitBtn) pauseExitBtn.addEventListener('click', goToMenu);
-        if (hudMenuBtn) hudMenuBtn.addEventListener('click', goToMenu);
         if (brandBtn) brandBtn.addEventListener('click', goToMenu);
 
         if (soundBtn) {
@@ -1739,18 +1980,40 @@
           });
         }
 
-        const triggerAction = (action, btnEl) => {
-          this.audio.unlock();
-          if (btnEl) {
+        const bindTackleButton = (btnEl, action) => {
+          if (!btnEl) return;
+          let touchTriggered = false;
+          const fire = (e) => {
+            if (e) e.preventDefault();
+            this.audio.unlock();
             btnEl.classList.add('is-pressed');
             setTimeout(() => btnEl.classList.remove('is-pressed'), 120);
-          }
-          this.attemptTackle(action);
+            this.attemptTackle(action);
+          };
+          btnEl.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+              touchTriggered = true;
+              fire(e);
+            }
+          });
+          btnEl.addEventListener('click', (e) => {
+            if (touchTriggered) {
+              touchTriggered = false;
+              return;
+            }
+            fire(e);
+          });
         };
 
-        if (btnLeft) btnLeft.addEventListener('click', () => triggerAction('left', btnLeft));
-        if (btnSlide) btnSlide.addEventListener('click', () => triggerAction('slide', btnSlide));
-        if (btnRight) btnRight.addEventListener('click', () => triggerAction('right', btnRight));
+        bindTackleButton(btnLeft, 'left');
+        bindTackleButton(btnSlide, 'slide');
+        bindTackleButton(btnRight, 'right');
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && this.state === 'PLAYING') {
+            this.togglePause();
+          }
+        });
 
         window.addEventListener('keydown', (e) => {
           const code = e.code;
@@ -1781,13 +2044,25 @@
               togglePauseAction();
             } else if (code === 'KeyA' || code === 'ArrowLeft') {
               e.preventDefault();
-              triggerAction('left', btnLeft);
+              if (btnLeft) {
+                btnLeft.classList.add('is-pressed');
+                setTimeout(() => btnLeft.classList.remove('is-pressed'), 120);
+              }
+              this.attemptTackle('left');
             } else if (code === 'KeyS' || code === 'ArrowDown' || code === 'Space') {
               e.preventDefault();
-              triggerAction('slide', btnSlide);
+              if (btnSlide) {
+                btnSlide.classList.add('is-pressed');
+                setTimeout(() => btnSlide.classList.remove('is-pressed'), 120);
+              }
+              this.attemptTackle('slide');
             } else if (code === 'KeyD' || code === 'ArrowRight') {
               e.preventDefault();
-              triggerAction('right', btnRight);
+              if (btnRight) {
+                btnRight.classList.add('is-pressed');
+                setTimeout(() => btnRight.classList.remove('is-pressed'), 120);
+              }
+              this.attemptTackle('right');
             }
           }
         });
@@ -1819,7 +2094,6 @@
         const gameoverOverlay = document.getElementById('gameover-overlay');
         const touchControls = document.getElementById('uh-touch-controls');
         const hudPauseBtn = document.getElementById('hud-pause-btn');
-        const hudMenuBtn = document.getElementById('hud-menu-btn');
         const vignette = document.getElementById('tension-vignette');
 
         if (startOverlay) startOverlay.style.display = 'flex';
@@ -1830,14 +2104,12 @@
           touchControls.classList.remove('controls-exhausted');
         }
         if (hudPauseBtn) hudPauseBtn.style.display = 'none';
-        if (hudMenuBtn) hudMenuBtn.style.display = 'none';
         if (vignette) vignette.style.opacity = '0';
 
         this.rapidActionTimestamps = [];
         this.exhaustedTimer = 0;
         this.yellowCardFlashTimer = 0;
         this.spawnAttacker(true);
-        this.refreshHUD();
       }
 
       applyLanguage() {
@@ -1868,7 +2140,6 @@
         this.exhaustedTimer = 0;
         this.yellowCardFlashTimer = 0;
 
-        this.callout = null;
         this.particles = [];
         this.ballTrail = [];
         this.boots = { action: null, anim: 0 };
@@ -1878,7 +2149,6 @@
         const gameoverOverlay = document.getElementById('gameover-overlay');
         const touchControls = document.getElementById('uh-touch-controls');
         const hudPauseBtn = document.getElementById('hud-pause-btn');
-        const hudMenuBtn = document.getElementById('hud-menu-btn');
 
         if (startOverlay) startOverlay.style.display = 'none';
         if (pauseOverlay) pauseOverlay.style.display = 'none';
@@ -1888,12 +2158,10 @@
           touchControls.classList.remove('controls-exhausted');
         }
         if (hudPauseBtn) hudPauseBtn.style.display = 'inline-block';
-        if (hudMenuBtn) hudMenuBtn.style.display = 'inline-block';
 
         this.state = 'PLAYING';
         this.audio.setMode('play');
         this.spawnAttacker(false);
-        this.refreshHUD();
       }
 
       spawnAttacker(isMenuPreview = false) {
@@ -1903,7 +2171,6 @@
         const ballNumber = isMenuPreview ? 1 : this.duelCount;
         this.currentBallIndex = ballNumber;
 
-        // Velocidad progresiva +8% por balón a partir del 5to balón
         const speedMult = ballNumber >= 5 ? (1.0 + (ballNumber - 4) * 0.08) : 1.0;
         this.currentSpeedMult = speedMult;
 
@@ -1936,12 +2203,6 @@
         };
 
         this.ballTrail = [];
-
-        if (!isMenuPreview && ballNumber >= 5) {
-          this.showCallout(I18N[this.lang].speedUpToast, '#ffe600', 0.85);
-        }
-
-        this.refreshHUD();
       }
 
       getSkillLabel(skillId) {
@@ -2113,7 +2374,6 @@
         }
       }
 
-      /* Registra consumo de stamina: 1 barra por acción lateral, 2 barras por barrida o acción al aire */
       registerRapidAction(cost = 1) {
         const nowSec = performance.now() / 1000;
         this.rapidActionTimestamps = this.rapidActionTimestamps.filter(
@@ -2131,7 +2391,6 @@
           this.shakeTimer = Math.max(this.shakeTimer, 0.16);
           this.flashColor = '#ff0055';
           this.flashAlpha = 0.24;
-          this.showCallout(I18N[this.lang].exhaustedToast, '#ff0055', 1.35);
         }
         this.refreshStaminaUI();
       }
@@ -2183,7 +2442,6 @@
           this.audio.playSlideTurf();
         }
 
-        // Una barrida ('slide') o cualquier acción con el balón en el aire consume 2 barras de stamina
         const staminaCost = (action === 'slide' || a.airborne) ? 2 : 1;
 
         if (!wasExhausted) {
@@ -2192,18 +2450,13 @@
           this.audio.playExhaustedGasp();
         }
 
-        // Barridas libres a distancia (t > 0.36): sin expulsión ni tarjeta
         if (a.t > this.FAR_SLIDE_MAX_T) {
           const bootY = this.H - 42;
           const bootX = action === 'left' ? this.W * 0.36 : (action === 'right' ? this.W * 0.64 : this.W * 0.50);
           this.spawnSparkBurst(bootX, bootY, wasExhausted ? '#ff0055' : '#00e639', 7);
-          if (this.exhaustedTimer <= 0) {
-            this.showCallout(dict.farWhiffToast, '#9ca3af', 0.65);
-          }
           return;
         }
 
-        // Si está exhausto dentro de la zona de contacto, la reacción lenta impide llegar limpio
         if (wasExhausted) {
           this.attempts++;
           this.handleFoul(dict.exhaustedToast, a.t < 0.11);
@@ -2241,13 +2494,9 @@
         this.flashAlpha = isPerfect ? 0.30 : 0.18;
         this.shakeTimer = isPerfect ? 0.18 : 0.10;
 
-        const gradeText = isPerfect ? dict.gradePerfect : (a.t > this.BOX_LINE_T ? dict.gradeEarlyGood : dict.gradeLateGood);
-        this.showCallout(`${gradeText} (${precision}%) +${gained}`, isPerfect ? '#ffe600' : '#00f0ff', 1.05);
-
         this.audio.playCleanTackle(isPerfect);
         if (isPerfect) this.audio.playCrowdRoar();
         this.saveRecords();
-        this.refreshHUD();
 
         this.spawnAttacker(false);
       }
@@ -2274,8 +2523,6 @@
 
         this.yellowCardFlashTimer = 2.4;
         this.audio.playWhistle(1);
-        this.showCallout(dict.foulYellowTitle, '#ffe600', 1.35);
-        this.refreshHUD();
         this.spawnAttacker(false);
       }
 
@@ -2288,7 +2535,6 @@
 
         const touchControls = document.getElementById('uh-touch-controls');
         const hudPauseBtn = document.getElementById('hud-pause-btn');
-        const hudMenuBtn = document.getElementById('hud-menu-btn');
         const vignette = document.getElementById('tension-vignette');
         const gameoverOverlay = document.getElementById('gameover-overlay');
 
@@ -2297,11 +2543,9 @@
           touchControls.classList.remove('controls-exhausted');
         }
         if (hudPauseBtn) hudPauseBtn.style.display = 'none';
-        if (hudMenuBtn) hudMenuBtn.style.display = 'none';
         if (vignette) vignette.style.opacity = '0';
 
         const isNewTackleRecord = this.saveRecords();
-        this.refreshHUD();
 
         const dict = I18N[this.lang];
         const tagEl = document.getElementById('gameover-tag');
@@ -2332,10 +2576,6 @@
         return Math.round(successRate * avgBoxPrecision);
       }
 
-      showCallout(text, color, duration = 1.0) {
-        this.callout = { text, color, timer: duration, maxTimer: duration };
-      }
-
       spawnSparkBurst(x, y, color, count) {
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
@@ -2350,19 +2590,6 @@
             life: 0.35 + Math.random() * 0.25
           });
         }
-      }
-
-      refreshHUD() {
-        const hudScore = document.getElementById('hud-score');
-        const hudBestTackles = document.getElementById('hud-best-tackles');
-        const hdrBestTackles = document.getElementById('hdr-best-tackles');
-        const hdrBestStreak = document.getElementById('hdr-best-streak');
-        const hdrBestPrecision = document.getElementById('hdr-best-precision');
-
-        if (hudScore) hudScore.textContent = String(this.score).padStart(5, '0');
-        if (hudBestTackles) hudBestTackles.textContent = String(this.records.bestTackles);
-
-        if (hdrBestTackles) hdrBestTackles.textContent = String(this.records.bestTackles);
       }
 
       loop(now) {
@@ -2397,10 +2624,6 @@
         if (this.flashAlpha > 0) {
           this.flashAlpha = Math.max(0, this.flashAlpha - dt * 1.1);
         }
-        if (this.callout) {
-          this.callout.timer -= dt;
-          if (this.callout.timer <= 0) this.callout = null;
-        }
 
         for (let i = this.particles.length - 1; i >= 0; i--) {
           const p = this.particles[i];
@@ -2426,7 +2649,6 @@
 
         if (this.state !== 'PLAYING' || !this.attacker) return;
 
-        // Actualizar ventana de acciones rápidas y recuperación de 3.0s
         const nowSec = performance.now() / 1000;
         const prevLen = this.rapidActionTimestamps.length;
         this.rapidActionTimestamps = this.rapidActionTimestamps.filter(
@@ -2441,7 +2663,6 @@
           if (this.exhaustedTimer === 0) {
             this.rapidActionTimestamps = [];
             this.audio.playRecoveredChime();
-            this.showCallout(I18N[this.lang].recoveredToast, '#00e639', 0.85);
           }
           this.refreshStaminaUI();
         }
@@ -2487,31 +2708,20 @@
         const rival = this.attacker ? this.attacker.archetype : this.archetypes[0];
         const kit = this.getRivalKitPalette(rival);
 
-        // 1. Estadio Monumental recto superior (x = 0..440, y = 0..112) de 3 bandejas
         this.drawClassicMonumentalStand(ctx, W, kit);
-
-        // Fondo lateral oscuro fijo debajo de las pantallas publicitarias
         PixelArt.rect(ctx, 0, this.HORIZON_Y, W, H - this.HORIZON_Y, '#0b0f22');
-
-        // 2. Pista atlética de tartán en herradura continua (nace inmediatamente debajo de y = 112)
         this.drawHorseshoeAthleticsTrack(ctx, W, H);
-
-        // 3. Terreno de juego reglamentario recortado estrictamente dentro del trapecio 1/z
         this.drawPitchAndBox(ctx, W, H);
-
-        // 4. Líneas blancas perimetrales, áreas de esquina (córners), banderines y portería rival al fondo
         this.drawPitchPerimeterAndGoal(ctx);
 
-        // 5. Paneles laterales compactos justo debajo de las pantallas publicitarias (y = 117)
         this.drawLeftLateralScoreboard(ctx);
+        this.drawMiddleStandTacklesNumber(ctx, W);
         this.drawRightLateralRefereeCardPanel(ctx);
 
-        // Estela del balón
         this.ballTrail.forEach((tr) => {
           PixelArt.rect(ctx, tr.x - 2, tr.y - 2, 4, 4, tr.color);
         });
 
-        // 6. Atacante, retícula táctica y balón
         if (this.attacker) {
           const a = this.attacker;
           const dict = I18N[this.lang];
@@ -2543,18 +2753,15 @@
             PixelArt.drawPixelBall(ctx, ballProj.x, ballProj.y, a.ballHeight * playerVisualScale, ballRadius, a.ballSpin);
           }
 
-          // Banner táctico compacto integrado en el techo (y = 3..24)
           if (this.state === 'PLAYING' || this.state === 'PAUSED') {
             this.drawTacticalTopTicker(ctx, W, a);
           }
         }
 
-        // 7. Partículas de impacto
         this.particles.forEach((p) => {
           PixelArt.rect(ctx, p.x, p.y, p.size, p.size, p.color);
         });
 
-        // 8. Botas del defensa en primera persona
         const isExhausted = this.exhaustedTimer > 0;
         PixelArt.drawPOVDefenderBoots(
           ctx,
@@ -2567,17 +2774,6 @@
           this.breathePhase
         );
 
-        // Aviso de recuperación de 3.0s cuando está exhausto
-        if (isExhausted && this.state === 'PLAYING') {
-          this.drawExhaustedBanner(ctx, W, H);
-        }
-
-        // 9. Banner de feedback de jugada
-        if (this.callout) {
-          this.drawPixelCalloutBanner(ctx, W, this.callout);
-        }
-
-        // 10. Destello de pantalla
         if (this.flashAlpha > 0) {
           ctx.fillStyle = this.flashColor;
           ctx.globalAlpha = this.flashAlpha;
@@ -2588,17 +2784,20 @@
         ctx.restore();
       }
 
-      /* PANEL LATERAL IZQUIERDO COMPACTO (x = 4..76, y = 117..169): PUNTAJE Y RÉCORD NÍTIDO */
+      /* Panel izquierdo de PUNTAJE y RÉCORD:
+         - Desktop: lateral izquierdo sobre el césped (x=4, y=117, w=72, h=52)
+         - Móvil: encajado dentro del recorte visible en las gradas izquierdas (x=96..158, y=44..94) */
       drawLeftLateralScoreboard(ctx) {
         const dict = I18N[this.lang];
-        const x = 4;
-        const y = 117;
-        const w = 72;
-        const h = 52;
+        const isMobileView = window.innerWidth <= 720;
+        const x = isMobileView ? 96 : 4;
+        const y = isMobileView ? 44 : 117;
+        const w = isMobileView ? 62 : 72;
+        const h = isMobileView ? 50 : 52;
         const cx = x + Math.floor(w / 2);
 
         PixelArt.rect(ctx, x - 1, y - 1, w + 2, h + 2, '#060812');
-        PixelArt.rect(ctx, x, y, w, h, '#090d1e');
+        PixelArt.rect(ctx, x, y, w, h, 'rgba(9, 13, 30, 0.94)');
         PixelArt.rect(ctx, x, y, w, 1, '#00f0ff');
         PixelArt.rect(ctx, x, y + h - 1, w, 1, '#00f0ff');
         PixelArt.rect(ctx, x, y, 1, h, '#00f0ff');
@@ -2608,107 +2807,143 @@
         PixelArt.rect(ctx, x, y + h - 2, 2, 2, '#ffffff');
         PixelArt.rect(ctx, x + w - 2, y + h - 2, 2, 2, '#ffffff');
 
-        // PUNTAJE
-        PixelArt.drawCrispSideText(ctx, dict.sideScoreTitle, cx, y + 4, '#00f0ff', 8, 'center');
+        PixelArt.drawCrispSideText(ctx, dict.sideScoreTitle, cx, y + 3, '#00f0ff', isMobileView ? 7 : 8, 'center');
         const scoreStr = String(this.score).padStart(5, '0');
-        PixelArt.drawCrispSideText(ctx, scoreStr, cx, y + 14, '#ffe600', 11, 'center');
+        PixelArt.drawCrispSideText(ctx, scoreStr, cx, y + 13, '#ffe600', isMobileView ? 11 : 11, 'center');
 
-        PixelArt.rect(ctx, x + 5, y + 27, w - 10, 1, '#1e293b');
+        PixelArt.rect(ctx, x + 5, y + 26, w - 10, 1, '#1e293b');
 
-        // RÉCORD (único indicador histórico de barridas exitosas)
-        PixelArt.drawCrispSideText(ctx, dict.sideRecordTitle, cx, y + 30, '#cbd5e1', 8, 'center');
-        PixelArt.drawCrispSideText(ctx, `★ ${this.records.bestTackles}`, cx, y + 40, '#00e639', 10, 'center');
+        PixelArt.drawCrispSideText(ctx, dict.sideRecordTitle, cx, y + 29, '#cbd5e1', isMobileView ? 7 : 8, 'center');
+        PixelArt.drawCrispSideText(ctx, `★ ${this.records.bestTackles}`, cx, y + 38, '#00e639', isMobileView ? 10 : 10, 'center');
       }
 
-      /* PANEL LATERAL DERECHO COMPACTO (x = 364..436, y = 117..173): TARJETA AMARILLA 16-BIT Y ESTADO FÍSICO */
+      /* Panel derecho de TARJETAS y ESTADO FÍSICO:
+         - Desktop: lateral derecho sobre el césped (x=364, y=117, w=72, h=52)
+         - Móvil: encajado dentro del recorte visible en las gradas derechas (x=282..344, y=44..94) */
       drawRightLateralRefereeCardPanel(ctx) {
         const dict = I18N[this.lang];
-        const x = 364;
-        const y = 117;
-        const w = 72;
-        const h = 56;
+        const isMobileView = window.innerWidth <= 720;
+        const x = isMobileView ? 282 : 364;
+        const y = isMobileView ? 44 : 117;
+        const w = isMobileView ? 62 : 72;
+        const h = isMobileView ? 50 : 52;
         const cx = x + Math.floor(w / 2);
 
         const hasYellow = this.yellowCards >= 1;
         const isFlashingYellow = this.yellowCardFlashTimer > 0;
         const isTired = this.exhaustedTimer > 0;
 
-        let borderCol = '#334155';
-        const bgCol = '#090d1e';
-        if (isFlashingYellow) {
-          const blink = Math.floor(this.yellowCardFlashTimer * 10) % 2 === 0;
-          borderCol = blink ? '#ffffff' : '#ffe600';
-        } else if (hasYellow) {
-          borderCol = '#ffe600';
-        } else if (isTired) {
-          borderCol = '#ff0055';
-        }
+        let borderColor = '#475569';
+        if (isFlashingYellow) borderColor = '#ffe600';
+        else if (hasYellow) borderColor = '#f59e0b';
+        else if (isTired) borderColor = '#ff0055';
 
         PixelArt.rect(ctx, x - 1, y - 1, w + 2, h + 2, '#060812');
-        PixelArt.rect(ctx, x, y, w, h, bgCol);
-        PixelArt.rect(ctx, x, y, w, 1, borderCol);
-        PixelArt.rect(ctx, x, y + h - 1, w, 1, borderCol);
-        PixelArt.rect(ctx, x, y, 1, h, borderCol);
-        PixelArt.rect(ctx, x + w - 1, y, 1, h, borderCol);
+        PixelArt.rect(ctx, x, y, w, h, isFlashingYellow ? 'rgba(42, 30, 4, 0.96)' : 'rgba(9, 13, 30, 0.94)');
+        PixelArt.rect(ctx, x, y, w, 1, borderColor);
+        PixelArt.rect(ctx, x, y + h - 1, w, 1, borderColor);
+        PixelArt.rect(ctx, x, y, 1, h, borderColor);
+        PixelArt.rect(ctx, x + w - 1, y, 1, h, borderColor);
+        PixelArt.rect(ctx, x, y, 2, 2, '#ffffff');
+        PixelArt.rect(ctx, x + w - 2, y, 2, 2, '#ffffff');
+        PixelArt.rect(ctx, x, y + h - 2, 2, 2, '#ffffff');
+        PixelArt.rect(ctx, x + w - 2, y + h - 2, 2, 2, '#ffffff');
 
-        PixelArt.rect(ctx, x, y, 2, 2, hasYellow ? '#ffe600' : '#ffffff');
-        PixelArt.rect(ctx, x + w - 2, y, 2, 2, hasYellow ? '#ffe600' : '#ffffff');
-        PixelArt.rect(ctx, x, y + h - 2, 2, 2, hasYellow ? '#ffe600' : '#ffffff');
-        PixelArt.rect(ctx, x + w - 2, y + h - 2, 2, 2, hasYellow ? '#ffe600' : '#ffffff');
+        const topFontSize = 7;
+        const subFontSize = 7;
 
-        // Título disciplinario superior
         if (isFlashingYellow) {
-          PixelArt.drawCrispSideText(ctx, dict.sideYellowFlash, cx, y + 3, '#ffffff', 7, 'center');
+          PixelArt.drawCrispSideText(ctx, dict.sideYellowFlash, cx, y + 3, '#ffffff', topFontSize, 'center');
         } else if (hasYellow) {
-          PixelArt.drawCrispSideText(ctx, dict.sideYellowTitle, cx, y + 3, '#ffe600', 7, 'center');
+          PixelArt.drawCrispSideText(ctx, dict.sideYellowTitle, cx, y + 3, '#ffe600', topFontSize, 'center');
         } else {
-          PixelArt.drawCrispSideText(ctx, dict.sideCleanTitle, cx, y + 3, '#00e639', 7, 'center');
+          PixelArt.drawCrispSideText(ctx, dict.sideCleanTitle, cx, y + 3, '#00e639', topFontSize, 'center');
         }
 
-        // Ilustración central de la Tarjeta Amarilla 16-bit levantada por la mano arbitral
-        const cardScale = isFlashingYellow ? (0.95 + Math.sin(this.yellowCardFlashTimer * 14) * 0.08) : (hasYellow ? 0.92 : 0.82);
-        const cardCenterY = y + 22 + (isFlashingYellow ? Math.round(Math.sin(this.yellowCardFlashTimer * 16) * 2) : 0);
-        PixelArt.drawRefereeYellowCard(ctx, cx, cardCenterY, cardScale, hasYellow, this.crowdWave);
+        PixelArt.drawRefereeYellowCard(
+          ctx,
+          cx,
+          y + 23,
+          0.88,
+          hasYellow,
+          this.yellowCardFlashTimer > 0 ? this.yellowCardFlashTimer : (hasYellow ? 0.5 : 0)
+        );
 
-        // Subtítulo disciplinario y estado físico inferior
-        if (hasYellow) {
-          PixelArt.drawCrispSideText(ctx, dict.sideYellowSub, cx, y + 36, '#ff0055', 7, 'center');
-        } else {
-          PixelArt.drawCrispSideText(ctx, dict.sideCleanSub, cx, y + 36, '#cbd5e1', 7, 'center');
-        }
-
-        PixelArt.rect(ctx, x + 4, y + 44, w - 8, 1, '#1e293b');
         if (isTired) {
-          PixelArt.drawCrispSideText(ctx, `${dict.sideTiredTitle} ${this.exhaustedTimer.toFixed(1)}S`, cx, y + 46, '#ff0055', 7, 'center');
+          const secLeft = this.exhaustedTimer.toFixed(1);
+          PixelArt.drawCrispSideText(ctx, `${dict.sideTiredTitle} ${secLeft}S`, cx, y + 36, '#ff0055', subFontSize, 'center');
+        } else if (hasYellow) {
+          PixelArt.drawCrispSideText(ctx, dict.sideYellowSub, cx, y + 36, '#fca5a5', subFontSize, 'center');
         } else {
-          const fitText = this.lang === 'es' ? 'FÍSICO OK' : 'FIT OK';
-          PixelArt.drawCrispSideText(ctx, fitText, cx, y + 46, '#00f0ff', 7, 'center');
+          PixelArt.drawCrispSideText(ctx, dict.sideCleanSub, cx, y + 36, '#94a3b8', subFontSize, 'center');
         }
+
+        const physText = isTired
+          ? (this.lang === 'es' ? 'SIN AIRE' : 'GASSED')
+          : (this.lang === 'es' ? 'FÍSICO OK' : 'FIT OK');
+        const physCol = isTired ? '#fda4af' : '#38bdf8';
+        PixelArt.drawCrispSideText(ctx, physText, cx, y + 44, physCol, subFontSize, 'center');
       }
 
-      /* Banner visible de cansancio y cuenta regresiva de 3.0s sobre las botas */
-      drawExhaustedBanner(ctx, W, H) {
-        const secStr = this.exhaustedTimer.toFixed(1);
-        const label = this.lang === 'es'
-          ? `¡CANSADO! DESCANSANDO ${secStr}S`
-          : `EXHAUSTED! RESTING ${secStr}S`;
-        const bw = label.length * 6 + 18;
-        const bh = 16;
-        const bx = Math.floor((W - bw) / 2);
-        const by = H - 64;
+      /* Número gigante de barridas exitosas en el centro de las gradas sin marco ni etiquetas,
+         con degradado vertical de blanco puro (#ffffff) a gris claro (#cbd5e1) y borde negro grueso */
+      drawMiddleStandTacklesNumber(ctx, W) {
+        const text = String(this.successfulTackles);
+        const scaleX = 3;
+        const scaleY = 3.2;
+        const glyphW = 5 * scaleX;
+        const gap = 3;
+        const totalW = text.length * (glyphW + gap) - gap;
+        const totalH = Math.round(7 * scaleY);
 
-        PixelArt.rect(ctx, bx - 1, by - 1, bw + 2, bh + 2, '#000000');
-        PixelArt.rect(ctx, bx, by, bw, bh, '#2a0513');
-        PixelArt.rect(ctx, bx, by, bw, 1, '#ff0055');
-        PixelArt.rect(ctx, bx, by + bh - 1, bw, 1, '#ff0055');
+        const startX = Math.round(W / 2 - totalW / 2);
+        const startY = Math.round(65 - totalH / 2);
+        const pw = Math.ceil(scaleX);
+        const ph = Math.ceil(scaleY);
 
-        const fillW = Math.round((bw - 4) * (1 - this.exhaustedTimer / this.EXHAUST_DURATION_SEC));
-        PixelArt.rect(ctx, bx + 2, by + bh - 4, Math.max(0, fillW), 2, '#00e639');
+        const drawGlyphPixels = (offsetX, offsetY, fillStyle) => {
+          ctx.fillStyle = fillStyle;
+          for (let i = 0; i < text.length; i++) {
+            const g = PixelArt.GLYPHS[text[i]] || PixelArt.GLYPHS['0'];
+            const gx = startX + i * (glyphW + gap) + offsetX;
+            for (let r = 0; r < 7; r++) {
+              const rowStr = g[r];
+              for (let c = 0; c < 5; c++) {
+                if (rowStr[c] === '1') {
+                  ctx.fillRect(
+                    Math.round(gx + c * scaleX),
+                    Math.round(startY + r * scaleY) + offsetY,
+                    pw,
+                    ph
+                  );
+                }
+              }
+            }
+          }
+        };
 
-        PixelArt.drawPixelText(ctx, label, Math.floor(W / 2), by + 3, '#ffe600', 'center', 1, 1, true);
+        // Sombra proyectada y contorno negro grueso en los 8 desplazamientos alrededor de cada píxel
+        drawGlyphPixels(3, 3, '#060812');
+        const outlineOffsets = [
+          [-2, -2], [0, -2], [2, -2],
+          [-2,  0],          [2,  0],
+          [-2,  2], [0,  2], [2,  2],
+          [-1, -1], [0, -1], [1, -1],
+          [-1,  0],          [1,  0],
+          [-1,  1], [0,  1], [1,  1]
+        ];
+        for (let k = 0; k < outlineOffsets.length; k++) {
+          drawGlyphPixels(outlineOffsets[k][0], outlineOffsets[k][1], '#060812');
+        }
+
+        // Relleno con degradado vertical de blanco puro (#ffffff) arriba a gris claro (#cbd5e1) abajo
+        const grad = ctx.createLinearGradient(0, startY, 0, startY + totalH);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.55, '#f1f5f9');
+        grad.addColorStop(1, '#cbd5e1');
+        drawGlyphPixels(0, 0, grad);
       }
 
-      /* 1. ESTADIO MONUMENTAL RECTO SUPERIOR (x = 0..440, y = 0..112) */
       drawClassicMonumentalStand(ctx, W, kit) {
         const wallBottomY = 112;
 
@@ -2773,7 +3008,6 @@
         PixelArt.drawPixelText(ctx, tickerFull, 4 - scrollPx, 105, '#ffe600', 'left', 1, 0.85, false);
       }
 
-      /* 2. PISTA ATLÉTICA CONTINUA EN HERRADURA EN PROYECCIÓN HIPERBÓLICA 1/z */
       drawHorseshoeAthleticsTrack(ctx, W, H) {
         const outerW = this.PITCH_HALF_W + this.TRACK_RUNOFF + this.TRACK_WIDTH;
         const outerZFar = this.PITCH_Z_FAR + this.TRACK_RUNOFF + this.TRACK_WIDTH;
@@ -2785,7 +3019,6 @@
         const oNL = this.projectWorld(-outerW, this.PITCH_Z_NEAR);
         const oNR = this.projectWorld(outerW, this.PITCH_Z_NEAR);
 
-        // Bordillo exterior de concreto pegado exactamente debajo de la valla LED (y = 112)
         PixelArt.poly(ctx, [
           [oFL.x - 16, oFL.y],
           [oFR.x + 16, oFR.y],
@@ -2793,7 +3026,6 @@
           [oNL.x - 24, oNL.y]
         ], '#94a3b8');
 
-        // Base de tartán terracota
         PixelArt.poly(ctx, [
           [oFL.x, oFL.y],
           [oFR.x, oFR.y],
@@ -2830,7 +3062,6 @@
           ctx.lineTo(Math.round(pNR.x), Math.round(pNR.y));
           ctx.stroke();
 
-          // Tacos de salida escalonados
           const wInner = innerTrackW + this.TRACK_WIDTH * (l / lanes);
           const startZ = 142 + l * 20;
           const sL0 = this.projectWorld(-wOuter + 1, startZ);
@@ -2841,7 +3072,6 @@
           PixelArt.line(ctx, sR0.x, sR0.y, sR1.x, sR1.y, '#ffffff', 1);
         }
 
-        // Bordillo interior blanco/gris de la pista
         const iFL = this.projectWorld(-innerTrackW, innerTrackZFar);
         const iFR = this.projectWorld(innerTrackW, innerTrackZFar);
         const iNL = this.projectWorld(-innerTrackW, this.PITCH_Z_NEAR);
@@ -2854,7 +3084,6 @@
           [iNL.x, iNL.y]
         ], '#cbd5e1');
 
-        // Franja verde técnica entre el bordillo de pista y el terreno de juego
         const gFL = this.projectWorld(-(innerTrackW - 2.2), innerTrackZFar - 2.2);
         const gFR = this.projectWorld((innerTrackW - 2.2), innerTrackZFar - 2.2);
         const gNL = this.projectWorld(-(innerTrackW - 2.2), this.PITCH_Z_NEAR);
@@ -2868,7 +3097,6 @@
         ], '#007a1e');
       }
 
-      /* 3. TERRENO DE JUEGO REGLAMENTARIO EN PROYECCIÓN HIPERBÓLICA 1/z */
       drawPitchAndBox(ctx, W, H) {
         const farLeft = this.project(-1.0, 1.0);
         const farRight = this.project(1.0, 1.0);
@@ -2914,7 +3142,6 @@
           ctx.stroke();
         };
 
-        // Áreas de esquina (cuadrantes de córner reglamentarios) en las 4 esquinas
         const cornerRadiusWorld = 7.5;
         const cornerSteps = 16;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
@@ -2928,13 +3155,11 @@
             ctx.fillRect(Math.round(pt.x), Math.round(pt.y), 2, 2);
           }
         };
-        // Esquinas superiores (fondo) y esquinas inferiores (primer plano)
         drawCornerArc3D(-1, this.PITCH_Z_FAR, -1);
         drawCornerArc3D(1, this.PITCH_Z_FAR, -1);
         drawCornerArc3D(-1, this.PITCH_Z_NEAR, 1);
         drawCornerArc3D(1, this.PITCH_Z_NEAR, 1);
 
-        // Área grande rival al fondo + media luna reglamentaria
         drawLine3D(-0.50, 1.0, -0.50, 0.835, 'rgba(255,255,255,0.88)', 1);
         drawLine3D(0.50, 1.0, 0.50, 0.835, 'rgba(255,255,255,0.88)', 1);
         drawLine3D(-0.50, 0.835, 0.50, 0.835, 'rgba(255,255,255,0.88)', 1);
@@ -2957,7 +3182,6 @@
         const farPenSpot = this.projectWorld(0, farPenSpotZ);
         PixelArt.rect(ctx, Math.round(farPenSpot.x) - 1, Math.round(farPenSpot.y) - 1, 2, 2, 'rgba(255,255,255,0.9)');
 
-        // Línea de medio campo y círculo central
         const halfT = 0.50;
         drawLine3D(-1.0, halfT, 1.0, halfT, 'rgba(255,255,255,0.92)', 2);
         const centerSpot = this.project(0, halfT);
@@ -2972,7 +3196,6 @@
         }
         PixelArt.rect(ctx, Math.round(centerSpot.x) - 2, Math.round(centerSpot.y) - 1, 4, 2, '#ffffff');
 
-        // Área Grande propia (t = 0.165 -> 100% precisión) y Media Luna
         const boxT = this.BOX_LINE_T;
         const boxHalfW = 0.60;
         const isSweetSpotNow = this.state === 'PLAYING' && this.attacker && this.attacker.inSweetSpot;
@@ -3010,11 +3233,9 @@
         const isSweetSpotNowLabel = this.state === 'PLAYING' && this.attacker && this.attacker.inSweetSpot;
         PixelArt.drawPixelText(ctx, '100%', tagPt.x + 17, tagPt.y - 3, isSweetSpotNowLabel ? '#00e639' : '#ffe600', 'center', 1, 1, true);
 
-        // Barra de 5 acciones en verde neón (#bef264) bajo el marco del área + etiqueta STAMINA
         this.drawOnPitchStaminaBar(ctx, boxT);
       }
 
-      /* BARRA DE 5 ACCIONES SOBRE EL CÉSPED BAJO EL MARCO DEL ÁREA + ETIQUETA "STAMINA" */
       drawOnPitchStaminaBar(ctx, boxT) {
         const anchor = this.project(0, boxT);
         const cx = Math.round(anchor.x);
@@ -3069,7 +3290,6 @@
         PixelArt.drawPixelText(ctx, 'STAMINA', cx, barY + outerH + 2, labelColor, 'center', 0.9, 0.85, true);
       }
 
-      /* 4. LÍNEAS PERIMETRALES, BANDERINES DE CÓRNER Y PORTERÍA RIVAL AL FONDO */
       drawPitchPerimeterAndGoal(ctx) {
         const farLeft = this.project(-1.0, 1.0);
         const farRight = this.project(1.0, 1.0);
@@ -3094,7 +3314,6 @@
         ctx.lineTo(Math.round(nearRight.x), Math.round(nearRight.y));
         ctx.stroke();
 
-        // Banderines de córner en las esquinas
         PixelArt.rect(ctx, Math.round(farLeft.x) - 1, Math.round(farLeft.y) - 6, 1, 6, '#ffffff');
         PixelArt.rect(ctx, Math.round(farLeft.x), Math.round(farLeft.y) - 6, 3, 2, '#ffe600');
         PixelArt.rect(ctx, Math.round(farRight.x), Math.round(farRight.y) - 6, 1, 6, '#ffffff');
@@ -3110,7 +3329,6 @@
         const rx = Math.round(bx);
         const ry = Math.round(by - attacker.ballHeight);
 
-        // Sincronizado con tricolor: Amarillo (Izq), Azul (Barrida), Rojo (Der)
         let laneColor = '#38bdf8';
         let cueText = dict.cueSlide;
 
@@ -3148,8 +3366,11 @@
         PixelArt.rect(ctx, rx + size - 2, ry + size - tick, 2, tick, laneColor);
 
         if (attacker.tackleable) {
+          const isMobileView = window.innerWidth <= 720;
           const badgeW = cueText.length * 6 + 10;
-          const badgeX = Math.max(4, Math.min(this.W - badgeW - 4, rx - Math.floor(badgeW / 2)));
+          const minX = isMobileView ? 96 : 4;
+          const maxX = isMobileView ? (344 - badgeW) : (this.W - badgeW - 4);
+          const badgeX = Math.max(minX, Math.min(maxX, rx - Math.floor(badgeW / 2)));
           const badgeY = Math.min(this.H - 42, ry + size + 3);
           PixelArt.rect(ctx, badgeX - 1, badgeY - 1, badgeW + 2, 13, '#000000');
           PixelArt.rect(ctx, badgeX, badgeY, badgeW, 11, '#060812');
@@ -3158,13 +3379,13 @@
         }
       }
 
-      /* BANNER TÁCTICO COMPACTO INTEGRADO EN EL TECHO (y = 3..24) */
       drawTacticalTopTicker(ctx, W, attacker) {
         const dict = I18N[this.lang];
         const skillName = this.getSkillLabel(attacker.skill);
         const kit = this.getRivalKitPalette(attacker.archetype);
+        const isMobileView = window.innerWidth <= 720;
 
-        const boxW = 276;
+        const boxW = isMobileView ? 248 : 276;
         const boxH = 22;
         const boxX = Math.floor((W - boxW) / 2);
         const boxY = 3;
@@ -3196,28 +3417,11 @@
         PixelArt.drawPixelText(ctx, `★ ${skillName} ★`, W / 2, boxY + 3, '#ffe600', 'center', 1, 0.9, true);
         PixelArt.drawPixelText(ctx, statusText, W / 2, boxY + 12, statusColor, 'center', 1.1, 1.05, true);
       }
-
-      drawPixelCalloutBanner(ctx, W, callout) {
-        const bw = Math.min(W - 20, callout.text.length * 7 + 26);
-        const bh = 20;
-        const bx = Math.floor((W - bw) / 2);
-        const by = 40;
-
-        PixelArt.rect(ctx, bx - 2, by - 2, bw + 4, bh + 4, '#000000');
-        PixelArt.rect(ctx, bx, by, bw, bh, '#07041c');
-        PixelArt.rect(ctx, bx, by, bw, 2, callout.color);
-        PixelArt.rect(ctx, bx, by + bh - 2, bw, 2, callout.color);
-        PixelArt.rect(ctx, bx, by, 2, bh, callout.color);
-        PixelArt.rect(ctx, bx + bw - 2, by, 2, bh, callout.color);
-
-        const sx = callout.text.length > 26 ? 1 : 1.25;
-        PixelArt.drawPixelText(ctx, callout.text, bx + Math.floor(bw / 2), by + 5, callout.color, 'center', sx, 1.4, true);
-      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       window.ultimoHombreGame = new UltimoHombreEngine();
     });
-  </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "63e6376d64e14cb1bbc9c3fa0a72d615"}'></script><!-- End Cloudflare Web Analytics -->
+  </script>
 </body>
 </html>
