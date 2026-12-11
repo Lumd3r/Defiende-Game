@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>defien.de — ÚLTIMO HOMBRE (LAST MAN)</title>
+  <title>play.defien.de — ÚLTIMO HOMBRE (LAST MAN)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -77,24 +77,6 @@
       font-weight: 900;
       padding: 2px 6px;
       letter-spacing: 0.5px;
-    }
-
-    .telemetry-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    .stat-pill {
-      background: #060812;
-      border: 2px solid #271f54;
-      padding: 3px 8px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
     }
 
     .text-gold { color: #ffe600; }
@@ -457,17 +439,6 @@
         <span class="game-badge hide-mobile" data-i18n="gameTitle">ÚLTIMO HOMBRE</span>
       </div>
 
-      <div class="telemetry-group">
-        <div class="stat-pill">
-          <span class="text-gold" data-i18n="recordShort">RÉCORD</span>
-          <span id="hud-best-tackles" class="text-lime">0</span>
-        </div>
-        <div id="hud-cards-display" class="stat-pill cards-box">
-          <span class="card-icon"></span>
-          <span class="card-icon"></span>
-        </div>
-      </div>
-
       <div class="controls-group">
         <button id="hud-pause-btn" type="button" class="hud-btn hud-btn-pause" style="display: none;" data-i18n="hudPauseBtn">II PAUSA</button>
         <button id="hud-menu-btn" type="button" class="hud-btn hud-btn-menu" style="display: none;" data-i18n="hudMenuBtn">MENÚ</button>
@@ -489,15 +460,15 @@
       <!-- Controles Tricolor: Amarillo (Izq), Azul (Barrida), Rojo (Der) -->
       <div id="uh-touch-controls">
         <button id="uh-btn-left" type="button" class="arcade-btn tackle-btn btn-left-tricolor">
-          <span>[A / ◀]</span>
+          <span>[A / IZQ]</span>
           <span data-i18n="btnLeft">PIERNA IZQ</span>
         </button>
         <button id="uh-btn-slide" type="button" class="arcade-btn tackle-btn btn-slide-tricolor">
-          <span>[S / ▼ / ESP]</span>
+          <span>[S / ESPACIO]</span>
           <span data-i18n="btnSlide">BARRIDA</span>
         </button>
         <button id="uh-btn-right" type="button" class="arcade-btn tackle-btn btn-right-tricolor">
-          <span>[D / ▶]</span>
+          <span>[D / DER]</span>
           <span data-i18n="btnRight">PIERNA DER</span>
         </button>
       </div>
@@ -505,14 +476,14 @@
       <!-- Pantalla de Inicio -->
       <div id="start-overlay" class="modal-backdrop">
         <div class="pixel-card">
-          <div class="pill-banner">★ DEFIEN.DE · ESTADIO MONUMENTAL 16-BIT ★</div>
+          <div class="pill-banner">★ PLAY.DEFIEN.DE ★</div>
           <h1 class="modal-title" data-i18n="gameTitle">ÚLTIMO HOMBRE</h1>
           <p class="modal-desc" data-i18n="briefingDesc">
             Aguanta el último mano a mano, lee el regate y roba el balón sin pasarte de revoluciones.
           </p>
           <div class="controls-preview">
             <div class="control-cell" style="border-color:#facc15">
-              <div class="text-gold">[A] / [←]</div>
+              <div class="text-gold">[A] / [IZQ]</div>
               <div data-i18n="btnLeft">PIERNA IZQ</div>
             </div>
             <div class="control-cell" style="border-color:#0284c7">
@@ -520,7 +491,7 @@
               <div data-i18n="btnSlide">BARRIDA</div>
             </div>
             <div class="control-cell" style="border-color:#e11d48">
-              <div class="text-crimson">[D] / [→]</div>
+              <div class="text-crimson">[D] / [DER]</div>
               <div data-i18n="btnRight">PIERNA DER</div>
             </div>
           </div>
@@ -620,9 +591,9 @@
         newRecordText: '¡NUEVO RÉCORD!',
         retryBtn: '↻ REVANCHA',
         exitMenuBtn: '⌂ SALIR AL MENÚ',
-        cueLeft: '◀ [A] IZQ',
-        cueRight: 'DER [D] ▶',
-        cueSlide: '▼ [S] BARRIDA',
+        cueLeft: '[A] IZQ',
+        cueRight: '[D] DER',
+        cueSlide: '[S] BARRIDA',
         cueAir: '¡BALÓN AL AIRE!',
         cardAirJump: '¡EN EL AIRE! SALTA [S]',
         cardNowLeft: '¡AHORA! PIERNA IZQ [A]',
@@ -686,9 +657,9 @@
         newRecordText: 'NEW RECORD!',
         retryBtn: '↻ REMATCH',
         exitMenuBtn: '⌂ EXIT TO MENU',
-        cueLeft: '◀ [A] LEFT',
-        cueRight: 'RIGHT [D] ▶',
-        cueSlide: '▼ [S] SLIDE',
+        cueLeft: '[A] LEFT',
+        cueRight: '[D] RIGHT',
+        cueSlide: '[S] SLIDE',
         cueAir: 'BALL IN AIR!',
         cardAirJump: 'AIRBORNE! JUMP [S]',
         cardNowLeft: 'NOW! LEFT LEG [A]',
@@ -2788,7 +2759,7 @@
         PixelArt.rect(ctx, 0, 104, W, 8, '#060812');
         PixelArt.rect(ctx, 0, 111, W, 1, kit.shirt2);
 
-        const tickerUnit = 'DEFIEN.DE ★ ESTADIO MONUMENTAL ★ ';
+        const tickerUnit = 'PLAY.DEFIEN.DE ★ ';
         const tickerFull = tickerUnit.repeat(4);
         const scrollPx = Math.floor(this.ledScroll) % (tickerUnit.length * 6);
         PixelArt.drawPixelText(ctx, tickerFull, 4 - scrollPx, 105, '#ffe600', 'left', 1, 0.85, false);
