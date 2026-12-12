@@ -33,7 +33,6 @@
       flex-direction: column;
     }
 
-    /* Barra superior depurada (sin botón MENÚ en ninguna vista) */
     header {
       z-index: 30;
       width: 100%;
@@ -88,13 +87,22 @@
       letter-spacing: 0.5px;
     }
 
+    .version-badge {
+      background: #060812;
+      border: 2px solid #00f0ff;
+      color: #00f0ff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 5px;
+      letter-spacing: 0.5px;
+    }
+
     .text-gold { color: #ffe600; }
     .text-cyan { color: #00f0ff; }
     .text-lime { color: #00e639; }
     .text-crimson { color: #ff0055; }
     .text-muted { color: #9ca3af; }
 
-    /* Controles de sesión (En escritorio viven en header; en móvil se reubican sobre el canvas dentro de main) */
     .controls-group {
       display: flex;
       align-items: center;
@@ -144,7 +152,6 @@
       color: #060812;
     }
 
-    /* Contenedor principal */
     main {
       flex: 1;
       width: 100%;
@@ -157,7 +164,6 @@
       position: relative;
     }
 
-    /* Slot superior en móvil para los 3 controles (oculto en desktop) */
     #mobile-top-controls-slot {
       display: none;
     }
@@ -185,7 +191,6 @@
       cursor: crosshair;
     }
 
-    /* Capas visuales CRT sin bloquear clics */
     #tension-vignette {
       position: absolute;
       inset: 0;
@@ -205,7 +210,6 @@
       background-size: 100% 4px;
     }
 
-    /* Controles táctiles inferiores tricolor (Desktop: superpuesto discreto en la base del canvas) */
     #uh-touch-controls {
       position: absolute;
       bottom: 8px;
@@ -257,7 +261,6 @@
       opacity: 0.9;
     }
 
-    /* Izquierda: Amarillo vibrante con texto oscuro */
     .btn-left-tricolor {
       background: rgba(250, 204, 21, 0.72);
       border-color: #fef08a;
@@ -265,7 +268,6 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
-    /* Centro: Azul eléctrico con texto blanco */
     .btn-slide-tricolor {
       background: rgba(2, 132, 199, 0.72);
       border-color: #7dd3fc;
@@ -273,7 +275,6 @@
       text-shadow: 1px 1px 0 #020617, -1px -1px 0 #020617;
     }
 
-    /* Derecha: Rojo intenso con texto blanco */
     .btn-right-tricolor {
       background: rgba(225, 29, 72, 0.72);
       border-color: #fda4af;
@@ -310,7 +311,6 @@
       box-shadow: 0 0 20px rgba(190, 242, 100, 0.95), 0 3px 0 rgba(2, 16, 8, 0.85) !important;
     }
 
-    /* Modales de Menú, Pausa y Fin de Partido */
     .modal-backdrop {
       position: absolute;
       inset: 0;
@@ -427,15 +427,6 @@
       font-weight: 900;
     }
 
-    /* =====================================================================
-       SOLO VERSIÓN MOBILE (<= 720px):
-       - Header limpio con solo el logo/link DEFIEN.DE
-       - Los 3 controles (II PAUSA, SFX:ON, ES/EN) arriba del juego
-       - Encuadre central ampliado (~304px de ancho del canvas 440x248, sin
-         deformar píxeles y ocultando los laterales innecesarios)
-       - Los 2 paneles GUI (PUNTAJE y TARJETA) suben a las gradas (x=72..140 y x=300..368)
-       - Botonera tricolor cuadrada centrada debajo del juego
-       ===================================================================== */
     @media (max-width: 720px) {
       .hide-mobile { display: none !important; }
 
@@ -470,7 +461,6 @@
         gap: 10px;
       }
 
-      /* Fila de los 3 controles encima del juego */
       #mobile-top-controls-slot {
         display: flex;
         width: 100%;
@@ -512,8 +502,6 @@
         min-height: 40px;
       }
 
-      /* Encuadre central ampliado en móvil: muestra únicamente x = 92..348 (ancho 256px)
-         sin recortar los bordes de los paneles de las gradas y maximizando el tamaño del césped */
       #canvas-wrapper {
         flex: 0 0 auto;
         width: 100%;
@@ -530,12 +518,11 @@
         top: 0;
         left: -35.9375%;
         transform: none;
-        width: 171.875%; /* 440 / 256 = 1.71875 -> recorte simétrico central exacto (x = 92..348) */
+        width: 171.875%;
         height: 100%;
         max-width: none;
       }
 
-      /* Controles cuadrados compactos centrados debajo del canvas */
       #uh-touch-controls {
         position: static;
         transform: none;
@@ -585,7 +572,6 @@
         background: rgba(225, 29, 72, 0.94);
       }
 
-      /* Modales centrados sobre todo el viewport móvil */
       .modal-backdrop {
         position: fixed;
         inset: 0;
@@ -675,9 +661,9 @@
           <span>DEFIEN<span class="brand-dot">.DE</span></span>
         </button>
         <span class="game-badge hide-mobile" data-i18n="gameTitle">ÚLTIMO HOMBRE</span>
+        <span class="version-badge">v0.1</span>
       </div>
 
-      <!-- 3 controles: en desktop viven aquí a la derecha; en móvil se mueven automáticamente a #mobile-top-controls-slot -->
       <div id="session-controls-group" class="controls-group">
         <button id="hud-pause-btn" type="button" class="hud-btn hud-btn-pause" style="display: none;" data-i18n="hudPauseBtn">II PAUSA</button>
         <button id="sound-toggle-btn" type="button" class="hud-btn">SFX:ON</button>
@@ -690,7 +676,6 @@
   </header>
 
   <main>
-    <!-- Espacio superior en móvil para los 3 controles (II PAUSA, SFX:ON, ES/EN) -->
     <div id="mobile-top-controls-slot"></div>
 
     <div id="canvas-wrapper">
@@ -699,18 +684,17 @@
       <div class="crt-scanlines"></div>
     </div>
 
-    <!-- Controles Tricolor: en desktop flotan en la base del canvas, en móvil ocupan la zona inferior cuadrada sin tapar el juego -->
     <div id="uh-touch-controls">
       <button id="uh-btn-left" type="button" class="arcade-btn tackle-btn btn-left-tricolor">
-        <span class="btn-key-hint">[A / IZQ]</span>
+        <span class="btn-key-hint" data-i18n="keyHintLeft">[A / IZQ]</span>
         <span data-i18n="btnLeft">PIERNA IZQ</span>
       </button>
       <button id="uh-btn-slide" type="button" class="arcade-btn tackle-btn btn-slide-tricolor">
-        <span class="btn-key-hint">[S / ESPACIO]</span>
+        <span class="btn-key-hint" data-i18n="keyHintSlide">[S / ESPACIO]</span>
         <span data-i18n="btnSlide">BARRIDA</span>
       </button>
       <button id="uh-btn-right" type="button" class="arcade-btn tackle-btn btn-right-tricolor">
-        <span class="btn-key-hint">[D / DER]</span>
+        <span class="btn-key-hint" data-i18n="keyHintRight">[D / DER]</span>
         <span data-i18n="btnRight">PIERNA DER</span>
       </button>
     </div>
@@ -718,22 +702,24 @@
     <!-- Pantalla de Inicio -->
     <div id="start-overlay" class="modal-backdrop">
       <div class="pixel-card">
-        <div class="pill-banner">★ PLAY.DEFIEN.DE ★</div>
+        <div class="menu-top-pills">
+          <div class="pill-banner" data-i18n="menuTopPill">★ PLAY.DEFIEN.DE · VERSIÓN 0.1 ★</div>
+        </div>
         <h1 class="modal-title" data-i18n="gameTitle">ÚLTIMO HOMBRE</h1>
         <p class="modal-desc" data-i18n="briefingDesc">
           Aguanta el último mano a mano, lee el regate y roba el balón sin pasarte de revoluciones.
         </p>
         <div class="controls-preview">
           <div class="control-cell" style="border-color:#facc15">
-            <div class="text-gold">[A] / [IZQ]</div>
+            <div class="text-gold" data-i18n="previewKeyLeft">[A] / [IZQ]</div>
             <div data-i18n="btnLeft">PIERNA IZQ</div>
           </div>
           <div class="control-cell" style="border-color:#0284c7">
-            <div class="text-cyan">[S] / [ESP]</div>
+            <div class="text-cyan" data-i18n="previewKeySlide">[S] / [ESP]</div>
             <div data-i18n="btnSlide">BARRIDA</div>
           </div>
           <div class="control-cell" style="border-color:#e11d48">
-            <div class="text-crimson">[D] / [DER]</div>
+            <div class="text-crimson" data-i18n="previewKeyRight">[D] / [DER]</div>
             <div data-i18n="btnRight">PIERNA DER</div>
           </div>
         </div>
@@ -746,7 +732,7 @@
     <!-- Menú de Pausa -->
     <div id="pause-overlay" class="modal-backdrop" style="display: none;">
       <div class="pixel-card" style="border-color:#00f0ff; max-width: 390px;">
-        <div class="pill-banner" style="background:#0284c7;">II PARTIDO DETENIDO</div>
+        <div class="pill-banner" style="background:#0284c7;" data-i18n="pausePill">II PARTIDO DETENIDO</div>
         <h2 class="modal-title" style="color:#00f0ff;" data-i18n="pauseTitle">JUEGO EN PAUSA</h2>
         <p class="modal-desc" style="color:#e5e7eb;" data-i18n="pauseDesc">
           Tómate un respiro táctico antes de volver a defender el área.
@@ -765,7 +751,6 @@
       </div>
     </div>
 
-    <!-- Pantalla de Fin de Partido -->
     <div id="gameover-overlay" class="modal-backdrop" style="display: none;">
       <div class="pixel-card pixel-card-crimson">
         <div class="pill-banner" style="background:#ff003c">
@@ -811,7 +796,11 @@
   <script>
     const I18N = {
       es: {
+        pageTitle: 'Último Hombre (Last Man) v0.1 — Juego arcade de defensa en navegador',
+        menuTopPill: '★ PLAY.DEFIEN.DE · VERSIÓN 0.1 ★',
+        pausePill: 'II PARTIDO DETENIDO',
         gameTitle: 'ÚLTIMO HOMBRE',
+        versionTag: 'VERSIÓN 0.1',
         precShort: 'PRECISIÓN',
         bestStreakShort: 'MEJOR RACHA',
         hudPauseBtn: 'II PAUSA',
@@ -819,6 +808,12 @@
         pauseDesc: 'Tómate un respiro táctico antes de volver a defender el área.',
         resumeBtn: '► REANUDAR PARTIDO [P / ESC]',
         restartBtn: '↻ REINICIAR PARTIDO',
+        previewKeyLeft: '[A] / [IZQ]',
+        previewKeySlide: '[S] / [ESP]',
+        previewKeyRight: '[D] / [DER]',
+        keyHintLeft: '[A / IZQ]',
+        keyHintSlide: '[S / ESPACIO]',
+        keyHintRight: '[D / DER]',
         btnLeft: 'PIERNA IZQ',
         btnSlide: 'BARRIDA',
         btnRight: 'PIERNA DER',
@@ -839,10 +834,6 @@
         cardNowLeft: '¡AHORA! PIERNA IZQ [A]',
         cardNowRight: '¡AHORA! PIERNA DER [D]',
         cardNowSlide: '¡AHORA! BARRIDA [S]',
-        gradePerfect: '¡100% PERFECTO!',
-        gradeEarlyGood: 'QUITE ANTICIPADO',
-        gradeLateGood: 'QUITE AL LÍMITE',
-        foulYellowTitle: '¡FALTA! TARJETA AMARILLA',
         foulRedTitle: '¡DOBLE AMARILLA!',
         penaltyRedTitle: '¡PENAL Y ROJA!',
         goalTitle: '¡GOL RIVAL!',
@@ -851,9 +842,6 @@
         reasonTwoYellows: 'Expulsado por acumulación de amarillas.',
         reasonPenalty: 'Barrida a destiempo dentro del área grande.',
         reasonGoal: 'Superó el área y definió mano a mano.',
-        farWhiffToast: '¡BARRIDA AL VACÍO!',
-        exhaustedToast: '¡CANSADO! DESCANSANDO 3.0S',
-        recoveredToast: '¡ENERGÍA RECUPERADA!',
         sideScoreTitle: 'PUNTAJE',
         sideRecordTitle: 'RÉCORD',
         sideCleanTitle: 'LIMPIO 0/2',
@@ -861,23 +849,48 @@
         sideYellowTitle: 'AMARILLA 1/2',
         sideYellowSub: 'OJO ROJA',
         sideYellowFlash: '1ª AMARILLA',
-        sideTiredTitle: 'CANSADO',
-        sideTacklesTitle: 'BARRIDAS',
-        sideTacklesSub: 'EXITOSAS',
+        pitchChargeLabel: 'CARGA',
+        chargeCooldownLabel: 'RECARGANDO',
+        chargeReadyLabel: 'BARRIDA LISTA',
         skillElastica: 'LA ELÁSTICA',
         skillRabona: 'LA RABONA',
         skillBicicleta: 'BICICLETA',
         skillCano: 'AMAGUE DE CUERPO',
         skillSombrerito: 'SOMBRERITO',
         skillCroqueta: 'LA CROQUETA',
-        archPulgaOverhead: '#10 PULGA',
-        archPrincipeOverhead: '#11 NEY',
-        archJoyaOverhead: '#19 JOYA',
-        archRayoOverhead: '#9 RAYO',
-        archBailaOverhead: '#7 VINI'
+        archPulgaOverhead: '#10 LEO',
+        archPrincipeOverhead: '#11 O PRINCIPE',
+        archJoyaOverhead: '#19 RYAN',
+        archRayoOverhead: '#9 DICTADOR',
+        archBailaOverhead: '#7 VINI',
+        archChivoOverhead: '#13 CHIVO',
+        archBichoOverhead: '#7 BICHO',
+        archKvaraOverhead: '#77 KVARA',
+        archMosquitoOverhead: '#10 MOSQUITO',
+        archRaphaOverhead: '#11 RAPHA',
+        archHurricaneOverhead: '#9 HURRICANE',
+        archSonnyOverhead: '#7 SONNY',
+        archOreiOverhead: '#10 O REI',
+        archPelusaOverhead: '#10 PELUSA',
+        archStarboyOverhead: '#7 STARBOY',
+        archIceOverhead: '#17 ICE',
+        archLuchoOverhead: '#7 LUCHO',
+        archDinhoOverhead: '#10 DINHO',
+        archFenomenoOverhead: '#9 O FENOMENO',
+        archZizouOverhead: '#5 ZIZOU',
+        archBelligolOverhead: '#5 BELLIGOL',
+        archAndroideOverhead: '#9 ANDROIDE',
+        archDesireOverhead: '#14 DESIRE',
+        archAngelOverhead: '#22 ANGEL',
+        ledBannerText: 'PLAY.DEFIEN.DE · ULTIMO HOMBRE · DEFENSA DE HIERRO · ',
+        standAdText: 'DEFIEN.DE ARENA'
       },
       en: {
+        pageTitle: 'Last Man (Último Hombre) v0.1 — Arcade Football Defense Browser Game',
+        menuTopPill: '★ PLAY.DEFIEN.DE · VERSION 0.1 ★',
+        pausePill: 'II MATCH PAUSED',
         gameTitle: 'LAST MAN',
+        versionTag: 'VERSION 0.1',
         precShort: 'PRECISION',
         bestStreakShort: 'BEST STREAK',
         hudPauseBtn: 'II PAUSE',
@@ -885,6 +898,12 @@
         pauseDesc: 'Take a tactical breather before defending the penalty box.',
         resumeBtn: '► RESUME MATCH [P / ESC]',
         restartBtn: '↻ RESTART MATCH',
+        previewKeyLeft: '[A] / [LEFT]',
+        previewKeySlide: '[S] / [SPC]',
+        previewKeyRight: '[D] / [RIGHT]',
+        keyHintLeft: '[A / LEFT]',
+        keyHintSlide: '[S / SPACE]',
+        keyHintRight: '[D / RIGHT]',
         btnLeft: 'LEFT LEG',
         btnSlide: 'SLIDE TACKLE',
         btnRight: 'RIGHT LEG',
@@ -905,42 +924,56 @@
         cardNowLeft: 'NOW! LEFT LEG [A]',
         cardNowRight: 'NOW! RIGHT LEG [D]',
         cardNowSlide: 'NOW! SLIDE TACKLE [S]',
-        gradePerfect: '100% PERFECT!',
-        gradeEarlyGood: 'EARLY TACKLE',
-        gradeLateGood: 'LAST-DITCH TACKLE',
-        foulYellowTitle: 'FOUL! YELLOW CARD',
         foulRedTitle: 'SECOND YELLOW!',
         penaltyRedTitle: 'PENALTY & RED!',
         goalTitle: 'GOAL CONCEDED!',
-        reasonAirWhiff: 'Slid right underneath the Sombrerito flick!',
+        reasonAirWhiff: 'Slid right underneath the Chip Flick!',
         reasonWrongLane: 'The skill move switched the ball lane!',
         reasonTwoYellows: 'Sent off after two yellow cards.',
         reasonPenalty: 'Reckless slide tackle inside the box.',
         reasonGoal: 'Passed the box line and scored 1v1.',
-        farWhiffToast: 'EARLY SLIDE WHIFF!',
-        exhaustedToast: 'EXHAUSTED! RESTING 3.0S',
-        recoveredToast: 'STAMINA RECOVERED!',
         sideScoreTitle: 'SCORE',
         sideRecordTitle: 'RECORD',
         sideCleanTitle: 'CLEAN 0/2',
         sideCleanSub: 'NO FOULS',
         sideYellowTitle: 'YELLOW 1/2',
-        sideYellowSub: 'CAREFUL RED',
-        sideYellowFlash: '1ST YELLOW',
-        sideTiredTitle: 'TIRED',
-        sideTacklesTitle: 'TACKLES',
-        sideTacklesSub: 'WON',
-        skillElastica: 'FLIP-FLAP (ELÁSTICA)',
+        sideYellowSub: 'RED DANGER',
+        sideYellowFlash: 'ON A YELLOW',
+        pitchChargeLabel: 'CHARGE',
+        chargeCooldownLabel: 'RECHARGING',
+        chargeReadyLabel: 'TACKLE READY',
+        skillElastica: 'FLIP-FLAP',
         skillRabona: 'RABONA FLICK',
-        skillBicicleta: 'STEPOVERS (BICICLETA)',
+        skillBicicleta: 'STEPOVERS',
         skillCano: 'BODY FEINT',
-        skillSombrerito: 'SOMBRERITO FLICK',
-        skillCroqueta: 'LA CROQUETA',
-        archPulgaOverhead: '#10 PULGA',
-        archPrincipeOverhead: '#11 NEY',
-        archJoyaOverhead: '#19 JOYA',
-        archRayoOverhead: '#9 RAYO',
-        archBailaOverhead: '#7 VINI'
+        skillSombrerito: 'CHIP FLICK',
+        skillCroqueta: 'DOUBLE TOUCH',
+        archPulgaOverhead: '#10 LEO',
+        archPrincipeOverhead: '#11 O PRINCIPE',
+        archJoyaOverhead: '#19 RYAN',
+        archRayoOverhead: '#9 DICTATOR',
+        archBailaOverhead: '#7 VINI',
+        archChivoOverhead: '#13 CHIVO',
+        archBichoOverhead: '#7 BICHO',
+        archKvaraOverhead: '#77 KVARA',
+        archMosquitoOverhead: '#10 MOSQUITO',
+        archRaphaOverhead: '#11 RAPHA',
+        archHurricaneOverhead: '#9 HURRICANE',
+        archSonnyOverhead: '#7 SONNY',
+        archOreiOverhead: '#10 O REI',
+        archPelusaOverhead: '#10 PELUSA',
+        archStarboyOverhead: '#7 STARBOY',
+        archIceOverhead: '#17 ICE',
+        archLuchoOverhead: '#7 LUCHO',
+        archDinhoOverhead: '#10 DINHO',
+        archFenomenoOverhead: '#9 O FENOMENO',
+        archZizouOverhead: '#5 ZIZOU',
+        archBelligolOverhead: '#5 BELLIGOL',
+        archAndroideOverhead: '#9 ANDROID',
+        archDesireOverhead: '#14 DESIRE',
+        archAngelOverhead: '#22 ANGEL',
+        ledBannerText: 'PLAY.DEFIEN.DE · LAST MAN · IRON DEFENSE · ',
+        standAdText: 'DEFIEN.DE ARENA'
       }
     };
 
@@ -1385,6 +1418,10 @@
           for (let sx = tx - Math.floor(shoulderW / 2) + stripeW; sx < tx + Math.floor(shoulderW / 2) - 1; sx += stripeW * 2) {
             this.rect(ctx, sx, torsoTop, stripeW, torsoH, arch.jerseySecondary);
           }
+        } else if (arch.chestBand) {
+          const bandH = Math.max(2, Math.floor(torsoH * 0.34));
+          const bandY = torsoTop + Math.floor((torsoH - bandH) / 2);
+          this.rect(ctx, tx - Math.floor(shoulderW / 2), bandY, shoulderW, bandH, arch.jerseySecondary);
         } else {
           this.rect(ctx, tx - px(4), torsoTop, Math.max(2, px(8)), Math.max(1, px(3)), arch.jerseySecondary);
           this.rect(ctx, tx - Math.floor(shoulderW / 2), torsoTop + torsoH - Math.max(1, px(2)), shoulderW, Math.max(1, px(2)), arch.jerseySecondary);
@@ -1418,32 +1455,357 @@
         const headW = Math.max(4, px(11));
         const headH = Math.max(4, px(11));
         const headY = torsoTop - headH - Math.max(1, px(1));
+        const halfHeadW = Math.floor(headW / 2);
+        const hairWave = Math.round(Math.sin(stridePhase * 1.15) * px(1.5));
 
-        this.rect(ctx, tx - Math.floor(headW / 2) - 1, headY - 1, headW + 2, headH + 2, '#060812');
-        this.rect(ctx, tx - Math.floor(headW / 2), headY, headW, headH, arch.skin);
+        this.rect(ctx, tx - halfHeadW - 1, headY - 1, headW + 2, headH + 2, '#060812');
+        this.rect(ctx, tx - halfHeadW, headY, headW, headH, arch.skin);
 
-        if (arch.hairStyle === 'mohawk') {
-          this.rect(ctx, tx - Math.max(1, px(2)), headY - Math.max(1, px(3)), Math.max(2, px(4)), Math.max(2, px(4)), arch.hairColor);
-          this.rect(ctx, tx - Math.max(1, px(1)), headY - Math.max(2, px(5)), Math.max(1, px(2)), Math.max(1, px(2)), '#ffe600');
-        } else if (arch.hairStyle === 'curls_blonde') {
-          this.rect(ctx, tx - Math.floor(headW / 2) - 1, headY - Math.max(1, px(2)), headW + 2, Math.max(2, px(4)), arch.hairColor);
-          if (s >= 0.4) {
-            this.rect(ctx, tx - px(4), headY - px(2), px(3), px(2), '#ffe600');
-            this.rect(ctx, tx + px(2), headY - px(2), px(3), px(2), '#ffe600');
+        // Altura extra sobre headY que ocupa cada peinado para elevar la placa overhead sin tapar el pelo
+        let hairTopLift = px(2);
+
+        switch (arch.hairStyle) {
+          case 'afro_mullet': {
+            // Pelusa (#10): melena rizada afro/mullet voluminosa arriba, ancha a los lados y con caída en la nuca
+            hairTopLift = px(8);
+            const curlDark = '#060812';
+            const curlMain = arch.hairColor || '#141118';
+            const curlHi = '#2c2533';
+            // Volumen ancho en nuca y lados (cae hasta los hombros)
+            this.rect(ctx, tx - halfHeadW - px(4), headY - px(2), headW + px(8), headH + px(5), curlDark);
+            this.rect(ctx, tx - halfHeadW - px(3), headY - px(1), headW + px(6), headH + px(4) + Math.abs(hairWave), curlMain);
+            // Corona afro alta y esponjosa
+            this.rect(ctx, tx - halfHeadW - px(3), headY - px(7), headW + px(6), px(7), curlDark);
+            this.rect(ctx, tx - halfHeadW - px(2), headY - px(6), headW + px(4), px(6), curlMain);
+            this.rect(ctx, tx - halfHeadW, headY - px(8), headW, px(3), curlMain);
+            if (s >= 0.35) {
+              // Rizos individuales sobresaliendo en el contorno
+              this.rect(ctx, tx - halfHeadW - px(4), headY - px(4), px(2), px(3), curlMain);
+              this.rect(ctx, tx + halfHeadW + px(2), headY - px(4), px(2), px(3), curlMain);
+              this.rect(ctx, tx - px(4), headY - px(9), px(3), px(2), curlMain);
+              this.rect(ctx, tx + px(1), headY - px(9), px(3), px(2), curlMain);
+              // Textura de rizos iluminados
+              this.rect(ctx, tx - px(4), headY - px(5), px(2), px(2), curlHi);
+              this.rect(ctx, tx + px(2), headY - px(6), px(2), px(2), curlHi);
+              this.rect(ctx, tx - halfHeadW - px(2), headY + px(2), px(2), px(2), curlHi);
+              this.rect(ctx, tx + halfHeadW, headY + px(3), px(2), px(2), curlHi);
+            }
+            if (!isBackView) {
+              // Frente despejada manteniendo patillas rizadas a los costados
+              this.rect(ctx, tx - halfHeadW + px(1), headY + px(1), headW - px(2), headH - px(1), arch.skin);
+              this.rect(ctx, tx - halfHeadW - px(2), headY, px(3), headH + px(3), curlMain);
+              this.rect(ctx, tx + halfHeadW - px(1), headY, px(3), headH + px(3), curlMain);
+            }
+            break;
           }
-        } else if (arch.hairStyle === 'braids') {
-          this.rect(ctx, tx - Math.floor(headW / 2) - 1, headY - Math.max(1, px(1)), headW + 2, Math.max(2, px(3)), arch.hairColor);
-          if (s >= 0.4) {
-            this.rect(ctx, tx - Math.floor(headW / 2) - px(2), headY + px(1), px(2), px(6), arch.hairColor);
-            this.rect(ctx, tx + Math.floor(headW / 2), headY + px(1), px(2), px(6), arch.hairColor);
+
+          case 'ponytail_band': {
+            // Dinho (#10): melena larga rizada con cinta/vincha en la frente y cola suelta moviéndose al correr
+            hairTopLift = px(5);
+            const bandCol = arch.bandColor || '#ffffff';
+            // Melena trasera larga y coleta dinámica
+            this.rect(ctx, tx - halfHeadW - px(2), headY - px(3), headW + px(4), headH + px(6), '#060812');
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(2), headW + px(2), headH + px(5), arch.hairColor);
+            // Coleta rizada oscilando detrás de la nuca
+            const tailX = tx + (isBackView ? hairWave : -hairWave);
+            this.rect(ctx, tailX - px(3), headY + px(4), px(6), px(11), '#060812');
+            this.rect(ctx, tailX - px(2), headY + px(5), px(4), px(9), arch.hairColor);
+            // Corona superior rizada
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(4), headW + px(2), px(4), arch.hairColor);
+            if (!isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY + px(2), headW, headH - px(2), arch.skin);
+              // Cinta/vincha blanca sobre la frente
+              this.rect(ctx, tx - halfHeadW - px(1), headY, headW + px(2), Math.max(1, px(2)), bandCol);
+            } else {
+              this.rect(ctx, tx - halfHeadW - px(1), headY, headW + px(2), Math.max(1, px(2)), bandCol);
+            }
+            break;
           }
-        } else if (arch.hairStyle === 'buzz') {
-          this.rect(ctx, tx - Math.floor(headW / 2), headY, headW, Math.max(1, px(2)), arch.hairColor);
-        } else {
-          this.rect(ctx, tx - Math.floor(headW / 2) - 1, headY - Math.max(1, px(1)), headW + 2, Math.max(2, px(3)), arch.hairColor);
-          if (!isBackView && arch.hasBeard && s >= 0.45) {
-            this.rect(ctx, tx - px(3), headY + px(7), px(6), px(3), arch.hairColor);
+
+          case 'viking_ponytail': {
+            // Androide (#9): melena rubia larga con cinta y moño/coleta alta vikinga
+            hairTopLift = px(6);
+            const blondeMain = arch.hairColor || '#fde047';
+            const blondeShade = '#eab308';
+            const bandCol = arch.bandColor || '#00f0ff';
+            // Moño/coleta alta arriba en la coronilla
+            this.rect(ctx, tx - px(3), headY - px(6), px(6), px(4), '#060812');
+            this.rect(ctx, tx - px(2), headY - px(5), px(4), px(3), blondeMain);
+            // Melena rubia cayendo por detrás y laterales
+            this.rect(ctx, tx - halfHeadW - px(2), headY - px(2), headW + px(4), headH + px(4), blondeShade);
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(2), headW + px(2), px(3), blondeMain);
+            if (!isBackView) {
+              this.rect(ctx, tx - halfHeadW + px(1), headY + px(2), headW - px(2), headH - px(2), arch.skin);
+              this.rect(ctx, tx - halfHeadW - px(1), headY, headW + px(2), Math.max(1, px(2)), bandCol);
+            }
+            break;
           }
+
+          case 'tonsure_fade': {
+            // Zizou (#5): coronilla calva brillante con pelo muy corto a los lados
+            hairTopLift = px(1);
+            const sideHair = arch.hairColor || '#78716c';
+            this.rect(ctx, tx - halfHeadW, headY, px(2), px(5), sideHair);
+            this.rect(ctx, tx + halfHeadW - px(2), headY, px(2), px(5), sideHair);
+            if (isBackView) {
+              // Corona baja en la nuca dejando la coronilla calva visible
+              this.rect(ctx, tx - halfHeadW, headY + px(4), headW, px(5), sideHair);
+            }
+            if (s >= 0.45) {
+              // Destello en la coronilla
+              this.rect(ctx, tx - px(2), headY + px(1), px(3), px(1), '#ffffff');
+            }
+            break;
+          }
+
+          case 'r9_triangle': {
+            // O Fenomeno (#9): cabeza rapada con el icónico flequillo triangular frontal de 2002
+            hairTopLift = px(2);
+            if (!isBackView) {
+              this.rect(ctx, tx - px(3), headY, px(6), Math.max(1, px(2)), arch.hairColor);
+              this.rect(ctx, tx - px(2), headY + px(1), px(4), Math.max(1, px(2)), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'short_afro': {
+            // O Rei (#10): afro corto clásico redondeado y compacto
+            hairTopLift = px(5);
+            this.rect(ctx, tx - halfHeadW - px(2), headY - px(4), headW + px(4), px(6), '#060812');
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(3), headW + px(2), px(5), arch.hairColor);
+            this.rect(ctx, tx - halfHeadW + px(1), headY - px(5), headW - px(2), px(2), arch.hairColor);
+            if (!isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY + px(1), headW, headH - px(1), arch.skin);
+            } else {
+              this.rect(ctx, tx - halfHeadW - px(1), headY - px(2), headW + px(2), headH, arch.hairColor);
+            }
+            break;
+          }
+
+          case 'cr7_quiff': {
+            // Bicho (#7): tupé/quiff alto afilado con degradado lateral limpio
+            hairTopLift = px(5);
+            this.rect(ctx, tx - halfHeadW, headY - px(3), headW, px(4), arch.hairColor);
+            this.rect(ctx, tx - px(3), headY - px(5), px(6), px(3), arch.hairColor);
+            if (s >= 0.45) {
+              // Mecha clara afilada en el tupé
+              this.rect(ctx, tx - px(1), headY - px(5), px(3), px(2), '#fde047');
+            }
+            if (isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY - px(2), headW, px(6), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'shaggy_mullet': {
+            // Kvara (#77): melena media desordenada con caída en nuca y patillas
+            hairTopLift = px(4);
+            this.rect(ctx, tx - halfHeadW - px(2), headY - px(3), headW + px(4), headH + px(3), arch.hairColor);
+            this.rect(ctx, tx - halfHeadW, headY - px(4), headW, px(2), arch.hairColor);
+            if (!isBackView) {
+              this.rect(ctx, tx - halfHeadW + px(1), headY + px(2), headW - px(2), headH - px(2), arch.skin);
+              // Mechón frontal desordenado
+              this.rect(ctx, tx - px(3), headY + px(1), px(3), px(2), arch.hairColor);
+              this.rect(ctx, tx + px(1), headY + px(1), px(2), px(2), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'cornrows': {
+            // Ice (#17): trenzas pegadas (cornrows) con caída trasera y cinta
+            hairTopLift = px(3);
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(2), headW + px(2), px(4), arch.hairColor);
+            // Trenzas cayendo atrás
+            this.rect(ctx, tx - halfHeadW - px(1), headY + px(2), px(2), headH + px(2), arch.hairColor);
+            this.rect(ctx, tx + halfHeadW - px(1), headY + px(2), px(2), headH + px(2), arch.hairColor);
+            if (s >= 0.4) {
+              // Líneas de trenzado pegado
+              this.rect(ctx, tx - px(3), headY - px(2), px(1), px(3), '#3f3f46');
+              this.rect(ctx, tx, headY - px(2), px(1), px(3), '#3f3f46');
+              this.rect(ctx, tx + px(3), headY - px(2), px(1), px(3), '#3f3f46');
+            }
+            if (isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY, headW, headH + px(2), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'curly_top_fade': {
+            // Lucho (#7): degradado alto con flequillo rizado delantero
+            hairTopLift = px(4);
+            this.rect(ctx, tx - halfHeadW, headY - px(3), headW, px(4), arch.hairColor);
+            this.rect(ctx, tx - px(4), headY - px(4), px(8), px(2), arch.hairColor);
+            if (!isBackView) {
+              this.rect(ctx, tx - px(3), headY + px(1), px(6), px(2), arch.hairColor);
+            } else {
+              this.rect(ctx, tx - halfHeadW, headY - px(2), headW, px(5), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'blonde_top_fade': {
+            // Starboy (#7): fade corto con parte superior rubia texturizada
+            hairTopLift = px(4);
+            this.rect(ctx, tx - halfHeadW, headY - px(2), headW, px(3), arch.hairColor);
+            this.rect(ctx, tx - halfHeadW + px(1), headY - px(4), headW - px(2), px(3), '#facc15');
+            if (isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY - px(1), headW, px(5), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'high_top_fade': {
+            // Belligol (#5): afro corto cuadrado con degradado lateral limpio
+            hairTopLift = px(5);
+            this.rect(ctx, tx - halfHeadW, headY - px(4), headW, px(5), arch.hairColor);
+            this.rect(ctx, tx - halfHeadW + px(1), headY - px(5), headW - px(2), px(2), arch.hairColor);
+            if (isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY - px(2), headW, px(6), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'short_dreads': {
+            // Desire (#14): trenzas/dreads cortos con puntas claras
+            hairTopLift = px(4);
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(3), headW + px(2), px(4), arch.hairColor);
+            if (s >= 0.38) {
+              this.rect(ctx, tx - halfHeadW - px(1), headY - px(4), px(2), px(3), arch.hairColor);
+              this.rect(ctx, tx - px(1), headY - px(4), px(2), px(3), '#d97706');
+              this.rect(ctx, tx + halfHeadW - px(1), headY - px(4), px(2), px(3), arch.hairColor);
+              this.rect(ctx, tx - halfHeadW - px(2), headY + px(1), px(2), px(4), '#d97706');
+              this.rect(ctx, tx + halfHeadW, headY + px(1), px(2), px(4), '#d97706');
+            }
+            if (isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY - px(1), headW, px(6), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'platinum_crop': {
+            // Ryan (#19): corte corto rubio platino con flequillo recto
+            hairTopLift = px(3);
+            const platCol = arch.hairColor || '#f8fafc';
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(2), headW + px(2), px(4), platCol);
+            if (!isBackView) {
+              this.rect(ctx, tx - halfHeadW + px(1), headY + px(1), headW - px(2), px(1), platCol);
+            } else {
+              this.rect(ctx, tx - halfHeadW, headY, headW, px(5), platCol);
+            }
+            break;
+          }
+
+          case 'side_part_slick': {
+            // Hurricane (#9) y Sonny (#7): peinado elegante con raya lateral y volumen frontal
+            hairTopLift = px(3);
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(2), headW + px(2), px(3), arch.hairColor);
+            this.rect(ctx, tx - px(2), headY - px(3), px(5), px(2), arch.hairColor);
+            if (!isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY + px(1), px(4), px(1), arch.hairColor);
+            } else {
+              this.rect(ctx, tx - halfHeadW, headY, headW, px(6), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'kaka_fringe': {
+            // Angel (#22): melena media clásica de Kaká con flequillo lateral y patillas
+            hairTopLift = px(3);
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(2), headW + px(2), px(4), arch.hairColor);
+            this.rect(ctx, tx - halfHeadW - px(1), headY + px(1), px(2), px(5), arch.hairColor);
+            this.rect(ctx, tx + halfHeadW - px(1), headY + px(1), px(2), px(5), arch.hairColor);
+            if (!isBackView) {
+              this.rect(ctx, tx - px(2), headY + px(1), px(5), px(2), arch.hairColor);
+            } else {
+              this.rect(ctx, tx - halfHeadW, headY, headW, px(7), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'leo_fringe': {
+            // Leo (#10): corte clásico con flequillo lateral castaño y barba recortada
+            hairTopLift = px(3);
+            this.rect(ctx, tx - halfHeadW - px(1), headY - px(2), headW + px(2), px(3), arch.hairColor);
+            if (!isBackView) {
+              this.rect(ctx, tx - px(3), headY + px(1), px(5), px(1), arch.hairColor);
+            } else {
+              this.rect(ctx, tx - halfHeadW, headY, headW, px(6), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'chivo_fade': {
+            // Chivo (#13): degradado con trenzas/rizos cortos arriba y barba marcada
+            hairTopLift = px(4);
+            this.rect(ctx, tx - halfHeadW, headY - px(3), headW, px(4), arch.hairColor);
+            if (s >= 0.4) {
+              this.rect(ctx, tx - px(3), headY - px(4), px(2), px(2), '#3f3f46');
+              this.rect(ctx, tx + px(1), headY - px(4), px(2), px(2), '#3f3f46');
+            }
+            if (isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY - px(1), headW, px(5), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'mohawk': {
+            // O Principe (#11): cresta mohawk alta con mechas doradas
+            hairTopLift = px(5);
+            this.rect(ctx, tx - Math.max(1, px(2)), headY - Math.max(1, px(3)), Math.max(2, px(4)), Math.max(2, px(4)), arch.hairColor);
+            this.rect(ctx, tx - Math.max(1, px(1)), headY - Math.max(2, px(5)), Math.max(1, px(2)), Math.max(1, px(2)), '#ffe600');
+            if (isBackView) {
+              this.rect(ctx, tx - px(2), headY, px(4), px(6), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'curls_blonde': {
+            // Melena rizada con reflejos dorados
+            hairTopLift = px(3);
+            this.rect(ctx, tx - halfHeadW - 1, headY - Math.max(1, px(2)), headW + 2, Math.max(2, px(4)), arch.hairColor);
+            if (s >= 0.4) {
+              this.rect(ctx, tx - px(4), headY - px(2), px(3), px(2), '#ffe600');
+              this.rect(ctx, tx + px(2), headY - px(2), px(3), px(2), '#ffe600');
+            }
+            break;
+          }
+
+          case 'braids': {
+            // Vini (#7): trenzas/rastas caídas a los lados
+            hairTopLift = px(3);
+            this.rect(ctx, tx - halfHeadW - 1, headY - Math.max(1, px(1)), headW + 2, Math.max(2, px(3)), arch.hairColor);
+            if (s >= 0.4) {
+              this.rect(ctx, tx - halfHeadW - px(2), headY + px(1), px(2), px(7) + Math.abs(hairWave), arch.hairColor);
+              this.rect(ctx, tx + halfHeadW, headY + px(1), px(2), px(7) + Math.abs(hairWave), arch.hairColor);
+            }
+            if (isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY, headW, px(8), arch.hairColor);
+            }
+            break;
+          }
+
+          case 'buzz': {
+            // Rapado degradado limpio
+            hairTopLift = px(1);
+            this.rect(ctx, tx - halfHeadW, headY, headW, Math.max(1, px(2)), arch.hairColor);
+            if (isBackView) {
+              this.rect(ctx, tx - halfHeadW, headY, headW, px(5), arch.hairColor);
+            }
+            break;
+          }
+
+          default: {
+            hairTopLift = px(2);
+            this.rect(ctx, tx - halfHeadW - 1, headY - Math.max(1, px(1)), headW + 2, Math.max(2, px(3)), arch.hairColor);
+            break;
+          }
+        }
+
+        // Barba recortada para jugadores que la llevan
+        if (!isBackView && arch.hasBeard && s >= 0.45) {
+          this.rect(ctx, tx - px(3), headY + px(7), px(6), px(3), arch.beardColor || arch.hairColor);
+          this.rect(ctx, tx - px(4), headY + px(5), px(1), px(3), arch.beardColor || arch.hairColor);
+          this.rect(ctx, tx + px(3), headY + px(5), px(1), px(3), arch.beardColor || arch.hairColor);
         }
 
         if (!isBackView && s >= 0.56) {
@@ -1463,7 +1825,8 @@
           const plateW = Math.max(30, textW + 8);
           const plateH = fontSize + 4;
           const plateX = Math.max(72, Math.min(368 - plateW, tx - Math.floor(plateW / 2)));
-          const plateY = Math.max(29, headY - plateH - Math.max(3, px(4)));
+          // Se eleva dinámicamente según hairTopLift para dejar visible la melena afro/mullet de Pelusa y demás peinados altos
+          const plateY = Math.max(27, headY - hairTopLift - plateH - Math.max(2, px(3)));
           const accentColor = arch.numberColor === '#060812' ? arch.jerseyPrimary : (arch.numberColor || '#ffe600');
 
           this.rect(ctx, plateX - 1, plateY - 1, plateW + 2, plateH + 2, '#060812');
@@ -1640,11 +2003,8 @@
 
         this.FAR_SLIDE_MAX_T = 0.36;
 
-        this.MAX_RAPID_ACTIONS = 5;
-        this.RAPID_WINDOW_SEC = 4.5;
-        this.EXHAUST_DURATION_SEC = 3.0;
-        this.rapidActionTimestamps = [];
-        this.exhaustedTimer = 0;
+        this.COOLDOWN_DURATION_SEC = 1.0;
+        this.cooldownTimer = 0;
 
         this.yellowCardFlashTimer = 0;
 
@@ -1691,12 +2051,16 @@
             sockTrim: '#38bdf8',
             boots: '#ffe600',
             skin: '#f1c29b',
-            hairStyle: 'classic',
+            hairStyle: 'leo_fringe',
             hairColor: '#271710',
             hasBeard: true,
             wristband: '#38bdf8',
             numberColor: '#060812',
-            favSkills: ['croqueta', 'elastica', 'rabona']
+            favSkills: ['croqueta', 'elastica', 'rabona'],
+            kits: [
+              { jerseyPrimary: '#38bdf8', jerseySecondary: '#ffffff', striped: true, shorts: '#0f172a', shortsTrim: '#38bdf8', socks: '#ffffff', sockTrim: '#38bdf8', numberColor: '#060812' },
+              { jerseyPrimary: '#1d4ed8', jerseySecondary: '#b91c1c', striped: true, shorts: '#1e3a8a', shortsTrim: '#b91c1c', socks: '#1d4ed8', sockTrim: '#b91c1c', numberColor: '#ffe600' }
+            ]
           },
           {
             id: 'principe',
@@ -1716,7 +2080,11 @@
             hasBeard: false,
             wristband: '#ffffff',
             numberColor: '#ffe600',
-            favSkills: ['sombrerito', 'bicicleta', 'elastica']
+            favSkills: ['sombrerito', 'bicicleta', 'elastica'],
+            kits: [
+              { jerseyPrimary: '#ffffff', jerseySecondary: '#060812', striped: false, shorts: '#ffffff', shortsTrim: '#060812', socks: '#ffffff', sockTrim: '#060812', numberColor: '#ffe600' },
+              { jerseyPrimary: '#facc15', jerseySecondary: '#16a34a', striped: false, shorts: '#1d4ed8', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#16a34a', numberColor: '#16a34a' }
+            ]
           },
           {
             id: 'joya',
@@ -1731,12 +2099,16 @@
             sockTrim: '#dc2626',
             boots: '#ff0055',
             skin: '#b87646',
-            hairStyle: 'curls_blonde',
-            hairColor: '#18181b',
+            hairStyle: 'platinum_crop',
+            hairColor: '#f8fafc',
             hasBeard: false,
             wristband: '#ffe600',
             numberColor: '#ffe600',
-            favSkills: ['elastica', 'rabona', 'croqueta']
+            favSkills: ['elastica', 'rabona', 'croqueta'],
+            kits: [
+              { jerseyPrimary: '#1d4ed8', jerseySecondary: '#dc2626', striped: true, shorts: '#1e3a8a', shortsTrim: '#dc2626', socks: '#1d4ed8', sockTrim: '#dc2626', numberColor: '#ffe600' },
+              { jerseyPrimary: '#dc2626', jerseySecondary: '#facc15', striped: false, shorts: '#1e3a8a', shortsTrim: '#facc15', socks: '#dc2626', sockTrim: '#facc15', numberColor: '#facc15' }
+            ]
           },
           {
             id: 'rayo',
@@ -1756,7 +2128,11 @@
             hasBeard: false,
             wristband: '#ffffff',
             numberColor: '#ffffff',
-            favSkills: ['bicicleta', 'cano', 'croqueta']
+            favSkills: ['bicicleta', 'cano', 'croqueta'],
+            kits: [
+              { jerseyPrimary: '#1e40af', jerseySecondary: '#ef4444', striped: false, shorts: '#ffffff', shortsTrim: '#1e40af', socks: '#dc2626', sockTrim: '#ffffff', numberColor: '#ffffff' },
+              { jerseyPrimary: '#ffffff', jerseySecondary: '#eab308', striped: false, shorts: '#ffffff', shortsTrim: '#eab308', socks: '#ffffff', sockTrim: '#eab308', numberColor: '#eab308' }
+            ]
           },
           {
             id: 'baila',
@@ -1776,7 +2152,469 @@
             hasBeard: false,
             wristband: '#00e639',
             numberColor: '#eab308',
-            favSkills: ['rabona', 'sombrerito', 'bicicleta']
+            favSkills: ['rabona', 'sombrerito', 'bicicleta'],
+            kits: [
+              { jerseyPrimary: '#ffffff', jerseySecondary: '#eab308', striped: false, shorts: '#ffffff', shortsTrim: '#eab308', socks: '#ffffff', sockTrim: '#eab308', numberColor: '#eab308' },
+              { jerseyPrimary: '#facc15', jerseySecondary: '#16a34a', striped: false, shorts: '#1d4ed8', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#16a34a', numberColor: '#16a34a' }
+            ]
+          },
+          {
+            id: 'chivo',
+            number: '13',
+            overheadKey: 'archChivoOverhead',
+            jerseyPrimary: '#ffe600',
+            jerseySecondary: '#1d4ed8',
+            striped: false,
+            shorts: '#1e3a8a',
+            shortsTrim: '#ffe600',
+            socks: '#ef4444',
+            sockTrim: '#1d4ed8',
+            boots: '#00f0ff',
+            skin: '#8d5524',
+            hairStyle: 'chivo_fade',
+            hairColor: '#111111',
+            hasBeard: true,
+            wristband: '#ffe600',
+            numberColor: '#1d4ed8',
+            favSkills: ['cano', 'croqueta', 'bicicleta'],
+            kits: [
+              { jerseyPrimary: '#ffe600', jerseySecondary: '#1d4ed8', striped: false, chestBand: false, shorts: '#1e3a8a', shortsTrim: '#ffe600', socks: '#ef4444', sockTrim: '#1d4ed8', numberColor: '#1d4ed8' },
+              { jerseyPrimary: '#1e3a8a', jerseySecondary: '#facc15', striped: false, chestBand: true, shorts: '#1e3a8a', shortsTrim: '#facc15', socks: '#1e3a8a', sockTrim: '#facc15', numberColor: '#facc15' }
+            ]
+          },
+          {
+            id: 'bicho',
+            number: '7',
+            overheadKey: 'archBichoOverhead',
+            jerseyPrimary: '#b91c1c',
+            jerseySecondary: '#15803d',
+            striped: false,
+            shorts: '#15803d',
+            shortsTrim: '#ffe600',
+            socks: '#b91c1c',
+            sockTrim: '#15803d',
+            boots: '#ffffff',
+            skin: '#d99b66',
+            hairStyle: 'cr7_quiff',
+            hairColor: '#1c1917',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#ffe600',
+            favSkills: ['bicicleta', 'rabona', 'cano'],
+            kits: [
+              { jerseyPrimary: '#b91c1c', jerseySecondary: '#15803d', striped: false, shorts: '#15803d', shortsTrim: '#ffe600', socks: '#b91c1c', sockTrim: '#15803d', numberColor: '#ffe600' },
+              { jerseyPrimary: '#ffffff', jerseySecondary: '#eab308', striped: false, shorts: '#ffffff', shortsTrim: '#eab308', socks: '#ffffff', sockTrim: '#eab308', numberColor: '#eab308' }
+            ]
+          },
+          {
+            id: 'kvara',
+            number: '77',
+            overheadKey: 'archKvaraOverhead',
+            jerseyPrimary: '#ffffff',
+            jerseySecondary: '#dc2626',
+            striped: false,
+            shorts: '#ffffff',
+            shortsTrim: '#dc2626',
+            socks: '#ffffff',
+            sockTrim: '#dc2626',
+            boots: '#00f0ff',
+            skin: '#f1c29b',
+            hairStyle: 'shaggy_mullet',
+            hairColor: '#271710',
+            hasBeard: true,
+            wristband: '#ffffff',
+            numberColor: '#dc2626',
+            favSkills: ['croqueta', 'elastica', 'sombrerito'],
+            kits: [
+              { jerseyPrimary: '#ffffff', jerseySecondary: '#dc2626', striped: false, shorts: '#ffffff', shortsTrim: '#dc2626', socks: '#ffffff', sockTrim: '#dc2626', numberColor: '#dc2626' },
+              { jerseyPrimary: '#1e3a8a', jerseySecondary: '#dc2626', striped: true, shorts: '#1e3a8a', shortsTrim: '#dc2626', socks: '#1e3a8a', sockTrim: '#ffffff', numberColor: '#ffffff' }
+            ]
+          },
+          {
+            id: 'mosquito',
+            number: '10',
+            overheadKey: 'archMosquitoOverhead',
+            jerseyPrimary: '#1d4ed8',
+            jerseySecondary: '#ffffff',
+            striped: false,
+            shorts: '#ffffff',
+            shortsTrim: '#dc2626',
+            socks: '#dc2626',
+            sockTrim: '#ffffff',
+            boots: '#ffe600',
+            skin: '#6e3f20',
+            hairStyle: 'curly_top_fade',
+            hairColor: '#111111',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#ffe600',
+            favSkills: ['elastica', 'croqueta', 'bicicleta'],
+            kits: [
+              { jerseyPrimary: '#1d4ed8', jerseySecondary: '#ffffff', striped: false, shorts: '#ffffff', shortsTrim: '#dc2626', socks: '#dc2626', sockTrim: '#ffffff', numberColor: '#ffe600' },
+              { jerseyPrimary: '#1e3a8a', jerseySecondary: '#dc2626', striped: true, shorts: '#1e3a8a', shortsTrim: '#ffffff', socks: '#1e3a8a', sockTrim: '#dc2626', numberColor: '#ffffff' }
+            ]
+          },
+          {
+            id: 'rapha',
+            number: '11',
+            overheadKey: 'archRaphaOverhead',
+            jerseyPrimary: '#facc15',
+            jerseySecondary: '#16a34a',
+            striped: false,
+            shorts: '#1d4ed8',
+            shortsTrim: '#ffffff',
+            socks: '#ffffff',
+            sockTrim: '#16a34a',
+            boots: '#00e639',
+            skin: '#b87646',
+            hairStyle: 'braids',
+            hairColor: '#18181b',
+            hasBeard: true,
+            wristband: '#ffffff',
+            numberColor: '#16a34a',
+            favSkills: ['elastica', 'rabona', 'bicicleta'],
+            kits: [
+              { jerseyPrimary: '#facc15', jerseySecondary: '#16a34a', striped: false, shorts: '#1d4ed8', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#16a34a', numberColor: '#16a34a' },
+              { jerseyPrimary: '#1d4ed8', jerseySecondary: '#b91c1c', striped: true, shorts: '#1e3a8a', shortsTrim: '#b91c1c', socks: '#1d4ed8', sockTrim: '#b91c1c', numberColor: '#ffe600' }
+            ]
+          },
+          {
+            id: 'hurricane',
+            number: '9',
+            overheadKey: 'archHurricaneOverhead',
+            jerseyPrimary: '#ffffff',
+            jerseySecondary: '#1e3a8a',
+            striped: false,
+            shorts: '#1e3a8a',
+            shortsTrim: '#ffffff',
+            socks: '#ffffff',
+            sockTrim: '#1e3a8a',
+            boots: '#00f0ff',
+            skin: '#f5d0b5',
+            hairStyle: 'side_part_slick',
+            hairColor: '#78350f',
+            hasBeard: true,
+            wristband: '#ffffff',
+            numberColor: '#1e3a8a',
+            favSkills: ['cano', 'croqueta', 'rabona'],
+            kits: [
+              { jerseyPrimary: '#ffffff', jerseySecondary: '#1e3a8a', striped: false, shorts: '#1e3a8a', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#1e3a8a', numberColor: '#1e3a8a' },
+              { jerseyPrimary: '#dc2626', jerseySecondary: '#ffffff', striped: false, shorts: '#dc2626', shortsTrim: '#ffffff', socks: '#dc2626', sockTrim: '#ffffff', numberColor: '#ffffff' }
+            ]
+          },
+          {
+            id: 'sonny',
+            number: '7',
+            overheadKey: 'archSonnyOverhead',
+            jerseyPrimary: '#ef4444',
+            jerseySecondary: '#0f172a',
+            striped: false,
+            shorts: '#0f172a',
+            shortsTrim: '#ef4444',
+            socks: '#ef4444',
+            sockTrim: '#0f172a',
+            boots: '#ffe600',
+            skin: '#ecc19c',
+            hairStyle: 'side_part_slick',
+            hairColor: '#111111',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#ffffff',
+            favSkills: ['bicicleta', 'croqueta', 'cano'],
+            kits: [
+              { jerseyPrimary: '#ef4444', jerseySecondary: '#0f172a', striped: false, shorts: '#0f172a', shortsTrim: '#ef4444', socks: '#ef4444', sockTrim: '#0f172a', numberColor: '#ffffff' },
+              { jerseyPrimary: '#ffffff', jerseySecondary: '#0f172a', striped: false, shorts: '#0f172a', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#0f172a', numberColor: '#0f172a' }
+            ]
+          },
+          {
+            id: 'orei',
+            number: '10',
+            overheadKey: 'archOreiOverhead',
+            jerseyPrimary: '#facc15',
+            jerseySecondary: '#16a34a',
+            striped: false,
+            shorts: '#1d4ed8',
+            shortsTrim: '#ffffff',
+            socks: '#ffffff',
+            sockTrim: '#16a34a',
+            boots: '#060812',
+            skin: '#5c3317',
+            hairStyle: 'short_afro',
+            hairColor: '#111111',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#16a34a',
+            favSkills: ['sombrerito', 'cano', 'elastica'],
+            kits: [
+              { jerseyPrimary: '#facc15', jerseySecondary: '#16a34a', striped: false, shorts: '#1d4ed8', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#16a34a', numberColor: '#16a34a' },
+              { jerseyPrimary: '#ffffff', jerseySecondary: '#060812', striped: false, shorts: '#ffffff', shortsTrim: '#060812', socks: '#ffffff', sockTrim: '#060812', numberColor: '#060812' }
+            ]
+          },
+          {
+            id: 'pelusa',
+            number: '10',
+            overheadKey: 'archPelusaOverhead',
+            jerseyPrimary: '#38bdf8',
+            jerseySecondary: '#ffffff',
+            striped: true,
+            shorts: '#060812',
+            shortsTrim: '#38bdf8',
+            socks: '#ffffff',
+            sockTrim: '#38bdf8',
+            boots: '#060812',
+            skin: '#d99b66',
+            hairStyle: 'afro_mullet',
+            hairColor: '#141118',
+            hasBeard: false,
+            wristband: '#38bdf8',
+            numberColor: '#060812',
+            favSkills: ['sombrerito', 'rabona', 'croqueta'],
+            kits: [
+              { jerseyPrimary: '#38bdf8', jerseySecondary: '#ffffff', striped: true, shorts: '#060812', shortsTrim: '#38bdf8', socks: '#ffffff', sockTrim: '#38bdf8', numberColor: '#060812' },
+              { jerseyPrimary: '#0284c7', jerseySecondary: '#ffffff', striped: false, shorts: '#ffffff', shortsTrim: '#0284c7', socks: '#0284c7', sockTrim: '#ffffff', numberColor: '#ffffff' }
+            ]
+          },
+          {
+            id: 'starboy',
+            number: '7',
+            overheadKey: 'archStarboyOverhead',
+            jerseyPrimary: '#ffffff',
+            jerseySecondary: '#1e3a8a',
+            striped: false,
+            shorts: '#1e3a8a',
+            shortsTrim: '#ffffff',
+            socks: '#ffffff',
+            sockTrim: '#1e3a8a',
+            boots: '#00e639',
+            skin: '#5c3317',
+            hairStyle: 'blonde_top_fade',
+            hairColor: '#111111',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#1e3a8a',
+            favSkills: ['croqueta', 'elastica', 'cano'],
+            kits: [
+              { jerseyPrimary: '#ffffff', jerseySecondary: '#1e3a8a', striped: false, shorts: '#1e3a8a', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#1e3a8a', numberColor: '#1e3a8a' },
+              { jerseyPrimary: '#dc2626', jerseySecondary: '#ffffff', striped: false, shorts: '#ffffff', shortsTrim: '#dc2626', socks: '#dc2626', sockTrim: '#ffffff', numberColor: '#ffffff' }
+            ]
+          },
+          {
+            id: 'ice',
+            number: '17',
+            overheadKey: 'archIceOverhead',
+            jerseyPrimary: '#1d4ed8',
+            jerseySecondary: '#ffffff',
+            striped: false,
+            shorts: '#ffffff',
+            shortsTrim: '#1d4ed8',
+            socks: '#dc2626',
+            sockTrim: '#ffffff',
+            boots: '#00f0ff',
+            skin: '#9c643b',
+            hairStyle: 'cornrows',
+            hairColor: '#111111',
+            hasBeard: false,
+            wristband: '#00f0ff',
+            numberColor: '#ffffff',
+            favSkills: ['croqueta', 'rabona', 'sombrerito'],
+            kits: [
+              { jerseyPrimary: '#1d4ed8', jerseySecondary: '#ffffff', striped: false, shorts: '#ffffff', shortsTrim: '#1d4ed8', socks: '#dc2626', sockTrim: '#ffffff', numberColor: '#ffffff' },
+              { jerseyPrimary: '#dc2626', jerseySecondary: '#ffffff', striped: false, shorts: '#dc2626', shortsTrim: '#ffffff', socks: '#dc2626', sockTrim: '#ffffff', numberColor: '#ffffff' }
+            ]
+          },
+          {
+            id: 'lucho',
+            number: '7',
+            overheadKey: 'archLuchoOverhead',
+            jerseyPrimary: '#facc15',
+            jerseySecondary: '#1e3a8a',
+            striped: false,
+            shorts: '#1e3a8a',
+            shortsTrim: '#dc2626',
+            socks: '#dc2626',
+            sockTrim: '#facc15',
+            boots: '#ff0055',
+            skin: '#b87646',
+            hairStyle: 'curly_top_fade',
+            hairColor: '#111111',
+            hasBeard: false,
+            wristband: '#facc15',
+            numberColor: '#dc2626',
+            favSkills: ['bicicleta', 'elastica', 'sombrerito'],
+            kits: [
+              { jerseyPrimary: '#facc15', jerseySecondary: '#1e3a8a', striped: false, shorts: '#1e3a8a', shortsTrim: '#dc2626', socks: '#dc2626', sockTrim: '#facc15', numberColor: '#dc2626' },
+              { jerseyPrimary: '#dc2626', jerseySecondary: '#ffffff', striped: false, shorts: '#dc2626', shortsTrim: '#ffffff', socks: '#dc2626', sockTrim: '#ffffff', numberColor: '#ffffff' }
+            ]
+          },
+          {
+            id: 'dinho',
+            number: '10',
+            overheadKey: 'archDinhoOverhead',
+            jerseyPrimary: '#facc15',
+            jerseySecondary: '#16a34a',
+            striped: false,
+            shorts: '#1d4ed8',
+            shortsTrim: '#ffffff',
+            socks: '#ffffff',
+            sockTrim: '#16a34a',
+            boots: '#ffe600',
+            skin: '#9c643b',
+            hairStyle: 'ponytail_band',
+            hairColor: '#111111',
+            bandColor: '#ffffff',
+            hasBeard: false,
+            wristband: '#ffe600',
+            numberColor: '#16a34a',
+            favSkills: ['elastica', 'sombrerito', 'rabona'],
+            kits: [
+              { jerseyPrimary: '#facc15', jerseySecondary: '#16a34a', striped: false, shorts: '#1d4ed8', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#16a34a', numberColor: '#16a34a', bandColor: '#ffffff' },
+              { jerseyPrimary: '#1d4ed8', jerseySecondary: '#b91c1c', striped: true, shorts: '#1e3a8a', shortsTrim: '#b91c1c', socks: '#1d4ed8', sockTrim: '#b91c1c', numberColor: '#ffe600', bandColor: '#ffe600' }
+            ]
+          },
+          {
+            id: 'fenomeno',
+            number: '9',
+            overheadKey: 'archFenomenoOverhead',
+            jerseyPrimary: '#facc15',
+            jerseySecondary: '#16a34a',
+            striped: false,
+            shorts: '#1d4ed8',
+            shortsTrim: '#ffffff',
+            socks: '#ffffff',
+            sockTrim: '#16a34a',
+            boots: '#00f0ff',
+            skin: '#9c643b',
+            hairStyle: 'r9_triangle',
+            hairColor: '#111111',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#16a34a',
+            favSkills: ['bicicleta', 'elastica', 'cano'],
+            kits: [
+              { jerseyPrimary: '#facc15', jerseySecondary: '#16a34a', striped: false, shorts: '#1d4ed8', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#16a34a', numberColor: '#16a34a' },
+              { jerseyPrimary: '#1d4ed8', jerseySecondary: '#0f172a', striped: true, shorts: '#0f172a', shortsTrim: '#1d4ed8', socks: '#0f172a', sockTrim: '#1d4ed8', numberColor: '#ffe600' }
+            ]
+          },
+          {
+            id: 'zizou',
+            number: '5',
+            overheadKey: 'archZizouOverhead',
+            jerseyPrimary: '#1d4ed8',
+            jerseySecondary: '#ffffff',
+            striped: false,
+            shorts: '#ffffff',
+            shortsTrim: '#1d4ed8',
+            socks: '#dc2626',
+            sockTrim: '#ffffff',
+            boots: '#060812',
+            skin: '#e0ac84',
+            hairStyle: 'tonsure_fade',
+            hairColor: '#64748b',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#ffffff',
+            favSkills: ['cano', 'croqueta', 'sombrerito'],
+            kits: [
+              { number: '10', jerseyPrimary: '#1d4ed8', jerseySecondary: '#ffffff', striped: false, shorts: '#ffffff', shortsTrim: '#1d4ed8', socks: '#dc2626', sockTrim: '#ffffff', numberColor: '#ffffff' },
+              { number: '5', jerseyPrimary: '#ffffff', jerseySecondary: '#0f172a', striped: false, shorts: '#ffffff', shortsTrim: '#0f172a', socks: '#ffffff', sockTrim: '#0f172a', numberColor: '#0f172a' }
+            ]
+          },
+          {
+            id: 'belligol',
+            number: '5',
+            overheadKey: 'archBelligolOverhead',
+            jerseyPrimary: '#ffffff',
+            jerseySecondary: '#1e3a8a',
+            striped: false,
+            shorts: '#1e3a8a',
+            shortsTrim: '#ffffff',
+            socks: '#ffffff',
+            sockTrim: '#1e3a8a',
+            boots: '#ffe600',
+            skin: '#b87646',
+            hairStyle: 'high_top_fade',
+            hairColor: '#111111',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#1e3a8a',
+            favSkills: ['croqueta', 'cano', 'bicicleta'],
+            kits: [
+              { number: '10', jerseyPrimary: '#ffffff', jerseySecondary: '#1e3a8a', striped: false, shorts: '#1e3a8a', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#1e3a8a', numberColor: '#1e3a8a' },
+              { number: '5', jerseyPrimary: '#ffffff', jerseySecondary: '#eab308', striped: false, shorts: '#ffffff', shortsTrim: '#eab308', socks: '#ffffff', sockTrim: '#eab308', numberColor: '#eab308' }
+            ]
+          },
+          {
+            id: 'androide',
+            number: '9',
+            overheadKey: 'archAndroideOverhead',
+            jerseyPrimary: '#dc2626',
+            jerseySecondary: '#1e3a8a',
+            striped: false,
+            shorts: '#ffffff',
+            shortsTrim: '#1e3a8a',
+            socks: '#1e3a8a',
+            sockTrim: '#dc2626',
+            boots: '#00f0ff',
+            skin: '#f5d0b5',
+            hairStyle: 'viking_ponytail',
+            hairColor: '#fde047',
+            bandColor: '#00f0ff',
+            hasBeard: false,
+            wristband: '#00f0ff',
+            numberColor: '#ffffff',
+            favSkills: ['cano', 'croqueta', 'bicicleta'],
+            kits: [
+              { jerseyPrimary: '#dc2626', jerseySecondary: '#1e3a8a', striped: false, shorts: '#ffffff', shortsTrim: '#1e3a8a', socks: '#1e3a8a', sockTrim: '#dc2626', numberColor: '#ffffff', bandColor: '#ffffff' },
+              { jerseyPrimary: '#38bdf8', jerseySecondary: '#ffffff', striped: false, shorts: '#ffffff', shortsTrim: '#38bdf8', socks: '#38bdf8', sockTrim: '#ffffff', numberColor: '#ffffff', bandColor: '#00f0ff' }
+            ]
+          },
+          {
+            id: 'desire',
+            number: '14',
+            overheadKey: 'archDesireOverhead',
+            jerseyPrimary: '#1d4ed8',
+            jerseySecondary: '#ffffff',
+            striped: false,
+            shorts: '#ffffff',
+            shortsTrim: '#1d4ed8',
+            socks: '#dc2626',
+            sockTrim: '#ffffff',
+            boots: '#ff0055',
+            skin: '#8d5524',
+            hairStyle: 'short_dreads',
+            hairColor: '#111111',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#ffffff',
+            favSkills: ['elastica', 'sombrerito', 'rabona'],
+            kits: [
+              { jerseyPrimary: '#1d4ed8', jerseySecondary: '#ffffff', striped: false, shorts: '#ffffff', shortsTrim: '#1d4ed8', socks: '#dc2626', sockTrim: '#ffffff', numberColor: '#ffffff' },
+              { jerseyPrimary: '#1e3a8a', jerseySecondary: '#dc2626', striped: true, shorts: '#1e3a8a', shortsTrim: '#ffffff', socks: '#1e3a8a', sockTrim: '#dc2626', numberColor: '#ffffff' }
+            ]
+          },
+          {
+            id: 'angel',
+            number: '22',
+            overheadKey: 'archAngelOverhead',
+            jerseyPrimary: '#facc15',
+            jerseySecondary: '#16a34a',
+            striped: false,
+            shorts: '#1d4ed8',
+            shortsTrim: '#ffffff',
+            socks: '#ffffff',
+            sockTrim: '#16a34a',
+            boots: '#ffffff',
+            skin: '#ecc19c',
+            hairStyle: 'kaka_fringe',
+            hairColor: '#3f2305',
+            hasBeard: false,
+            wristband: '#ffffff',
+            numberColor: '#16a34a',
+            favSkills: ['croqueta', 'cano', 'elastica'],
+            kits: [
+              { number: '8', jerseyPrimary: '#facc15', jerseySecondary: '#16a34a', striped: false, shorts: '#1d4ed8', shortsTrim: '#ffffff', socks: '#ffffff', sockTrim: '#16a34a', numberColor: '#16a34a' },
+              { number: '22', jerseyPrimary: '#dc2626', jerseySecondary: '#0f172a', striped: true, shorts: '#ffffff', shortsTrim: '#dc2626', socks: '#0f172a', sockTrim: '#dc2626', numberColor: '#ffffff' }
+            ]
           }
         ];
 
@@ -1793,7 +2631,6 @@
         requestAnimationFrame((t) => this.loop(t));
       }
 
-      /* Ubica los 3 controles (II PAUSA, SFX:ON, ES/EN) arriba del juego en móvil y en el header en computadora */
       syncControlsPlacement() {
         const controlsGroup = document.getElementById('session-controls-group');
         const mobileSlot = document.getElementById('mobile-top-controls-slot');
@@ -2107,18 +2944,37 @@
         if (hudPauseBtn) hudPauseBtn.style.display = 'none';
         if (vignette) vignette.style.opacity = '0';
 
-        this.rapidActionTimestamps = [];
-        this.exhaustedTimer = 0;
+        this.cooldownTimer = 0;
         this.yellowCardFlashTimer = 0;
         this.spawnAttacker(true);
       }
 
       applyLanguage() {
         const dict = I18N[this.lang];
+        document.documentElement.lang = this.lang;
+        if (dict.pageTitle) {
+          document.title = dict.pageTitle;
+        }
+
         document.querySelectorAll('[data-i18n]').forEach((el) => {
           const key = el.getAttribute('data-i18n');
           if (dict[key]) el.textContent = dict[key];
         });
+
+        if (this.state === 'GAMEOVER' && this.lastGameOverKeys) {
+          const tagEl = document.getElementById('gameover-tag');
+          const titleEl = document.getElementById('gameover-title');
+          const reasonEl = document.getElementById('gameover-reason');
+          if (tagEl && dict[this.lastGameOverKeys.tagKey]) {
+            tagEl.textContent = dict[this.lastGameOverKeys.tagKey];
+          }
+          if (titleEl) {
+            titleEl.textContent = this.lastGameOverKeys.isExpelled ? dict.matchOverExpelled : dict.matchOverTitle;
+          }
+          if (reasonEl && dict[this.lastGameOverKeys.reasonKey]) {
+            reasonEl.textContent = dict[this.lastGameOverKeys.reasonKey];
+          }
+        }
 
         const esBtn = document.getElementById('lang-es-btn');
         const enBtn = document.getElementById('lang-en-btn');
@@ -2137,8 +2993,7 @@
         this.currentBallIndex = 1;
         this.currentSpeedMult = 1.0;
 
-        this.rapidActionTimestamps = [];
-        this.exhaustedTimer = 0;
+        this.cooldownTimer = 0;
         this.yellowCardFlashTimer = 0;
 
         this.particles = [];
@@ -2165,17 +3020,17 @@
         this.spawnAttacker(false);
       }
 
-      /* Elige el próximo rival al azar entre TODOS los jugadores de this.archetypes, excepto el último
-         que salió (la vista previa del menú y los reinicios cuentan igual), así nunca se repite el mismo
-         jugador dos veces seguidas. No usa índices ni cantidades fijas: funciona igual al agregar o
-         quitar jugadores de la lista. */
       pickNextArchetype() {
         const pool = this.archetypes;
         if (pool.length <= 1) return pool[0];
-        const candidates = pool.filter((a) => a !== this.lastArchetype);
-        const next = candidates[Math.floor(Math.random() * candidates.length)];
-        this.lastArchetype = next;
-        return next;
+        const candidates = pool.filter((a) => a.id !== (this.lastArchetype && this.lastArchetype.id));
+        const base = candidates[Math.floor(Math.random() * candidates.length)];
+        const selectedKit = (base.kits && base.kits.length > 0)
+          ? base.kits[Math.floor(Math.random() * base.kits.length)]
+          : {};
+        const instance = Object.assign({}, base, selectedKit);
+        this.lastArchetype = instance;
+        return instance;
       }
 
       spawnAttacker(isMenuPreview = false) {
@@ -2388,31 +3243,21 @@
         }
       }
 
-      registerRapidAction(cost = 1) {
-        const nowSec = performance.now() / 1000;
-        this.rapidActionTimestamps = this.rapidActionTimestamps.filter(
-          (ts) => nowSec - ts <= this.RAPID_WINDOW_SEC
-        );
-        const barsToConsume = Math.max(1, Math.round(cost));
-        for (let i = 0; i < barsToConsume; i++) {
-          this.rapidActionTimestamps.push(nowSec);
-        }
-
-        if (this.rapidActionTimestamps.length >= this.MAX_RAPID_ACTIONS && this.exhaustedTimer <= 0) {
-          this.exhaustedTimer = this.EXHAUST_DURATION_SEC;
-          this.rapidActionTimestamps = [];
-          this.audio.playExhaustedGasp();
-          this.shakeTimer = Math.max(this.shakeTimer, 0.16);
-          this.flashColor = '#ff0055';
-          this.flashAlpha = 0.24;
-        }
-        this.refreshStaminaUI();
+      triggerChargeCooldown() {
+        this.cooldownTimer = this.COOLDOWN_DURATION_SEC;
+        this.audio.playExhaustedGasp();
+        this.refreshChargeUI();
       }
 
-      refreshStaminaUI() {
+      refillChargeInstant() {
+        this.cooldownTimer = 0;
+        this.refreshChargeUI();
+      }
+
+      refreshChargeUI() {
         const touchControls = document.getElementById('uh-touch-controls');
         if (!touchControls) return;
-        touchControls.classList.toggle('controls-exhausted', this.exhaustedTimer > 0);
+        touchControls.classList.toggle('controls-exhausted', this.cooldownTimer > 0);
       }
 
       updateTacticalControlsUI() {
@@ -2425,7 +3270,7 @@
         btnSlide.classList.remove('lane-active-blue', 'lane-sweetspot');
         btnRight.classList.remove('lane-active-red', 'lane-sweetspot');
 
-        if (this.state !== 'PLAYING' || !this.attacker) return;
+        if (this.state !== 'PLAYING' || !this.attacker || this.cooldownTimer > 0) return;
         const a = this.attacker;
         const activeBtn = a.activeLane === 'left' ? btnLeft : (a.activeLane === 'right' ? btnRight : btnSlide);
         const activeClass = a.activeLane === 'left' ? 'lane-active-yellow' : (a.activeLane === 'right' ? 'lane-active-red' : 'lane-active-blue');
@@ -2446,9 +3291,13 @@
       attemptTackle(action) {
         if (this.state !== 'PLAYING' || !this.attacker) return;
 
+        if (this.cooldownTimer > 0) {
+          this.audio.playExhaustedGasp();
+          return;
+        }
+
         const a = this.attacker;
         const dict = I18N[this.lang];
-        const wasExhausted = this.exhaustedTimer > 0;
 
         this.boots = { action, anim: 1.0 };
 
@@ -2456,36 +3305,25 @@
           this.audio.playSlideTurf();
         }
 
-        const staminaCost = (action === 'slide' || a.airborne) ? 2 : 1;
-
-        if (!wasExhausted) {
-          this.registerRapidAction(staminaCost);
-        } else {
-          this.audio.playExhaustedGasp();
-        }
-
         if (a.t > this.FAR_SLIDE_MAX_T) {
+          this.triggerChargeCooldown();
           const bootY = this.H - 42;
           const bootX = action === 'left' ? this.W * 0.36 : (action === 'right' ? this.W * 0.64 : this.W * 0.50);
-          this.spawnSparkBurst(bootX, bootY, wasExhausted ? '#ff0055' : '#00e639', 7);
-          return;
-        }
-
-        if (wasExhausted) {
-          this.attempts++;
-          this.handleFoul(dict.exhaustedToast, a.t < 0.11);
+          this.spawnSparkBurst(bootX, bootY, '#ff0055', 7);
           return;
         }
 
         this.attempts++;
 
         if (a.airborne && action === 'slide') {
-          this.handleFoul(dict.reasonAirWhiff, false);
+          this.triggerChargeCooldown();
+          this.handleFoul('reasonAirWhiff', false);
           return;
         }
 
         if (action !== a.activeLane) {
-          this.handleFoul(dict.reasonWrongLane, a.t < 0.11);
+          this.triggerChargeCooldown();
+          this.handleFoul('reasonWrongLane', a.t < 0.11);
           return;
         }
 
@@ -2495,6 +3333,8 @@
         this.successfulTackles++;
         this.streak++;
         this.precisionSum += precision;
+
+        this.refillChargeInstant();
 
         const basePts = isPerfect ? 500 : Math.round(precision * 3);
         const speedBonus = Math.round(this.currentSpeedMult * 40);
@@ -2515,8 +3355,7 @@
         this.spawnAttacker(false);
       }
 
-      handleFoul(reasonText, isInsideBoxPenalty) {
-        const dict = I18N[this.lang];
+      handleFoul(reasonKey, isInsideBoxPenalty) {
         this.streak = 0;
         this.yellowCards++;
         this.shakeTimer = 0.28;
@@ -2525,13 +3364,13 @@
 
         if (isInsideBoxPenalty) {
           this.audio.playWhistle(2);
-          this.endMatch(dict.penaltyRedTitle, dict.reasonPenalty, true);
+          this.endMatch('penaltyRedTitle', 'reasonPenalty', true);
           return;
         }
 
         if (this.yellowCards >= 2) {
           this.audio.playWhistle(2);
-          this.endMatch(dict.foulRedTitle, dict.reasonTwoYellows, true);
+          this.endMatch('foulRedTitle', 'reasonTwoYellows', true);
           return;
         }
 
@@ -2540,8 +3379,9 @@
         this.spawnAttacker(false);
       }
 
-      endMatch(tagTitle, reasonText, isExpelled = false) {
+      endMatch(tagKey, reasonKey, isExpelled = false) {
         this.state = 'GAMEOVER';
+        this.lastGameOverKeys = { tagKey, reasonKey, isExpelled };
         this.audio.setMode('menu');
         this.audio.playCrowdRoar();
         this.flashColor = '#ff003c';
@@ -2571,9 +3411,9 @@
         const goPrecision = document.getElementById('go-precision');
         const newRecBadge = document.getElementById('new-record-badge');
 
-        if (tagEl) tagEl.textContent = tagTitle;
+        if (tagEl) tagEl.textContent = dict[tagKey] || tagKey;
         if (titleEl) titleEl.textContent = isExpelled ? dict.matchOverExpelled : dict.matchOverTitle;
-        if (reasonEl) reasonEl.textContent = reasonText;
+        if (reasonEl) reasonEl.textContent = dict[reasonKey] || reasonKey;
         if (goScore) goScore.textContent = String(this.score).padStart(5, '0');
         if (goBestTackles) goBestTackles.textContent = String(this.records.bestTackles);
         if (goStreak) goStreak.textContent = String(this.records.bestStreak);
@@ -2629,7 +3469,7 @@
         }
 
         if (this.boots.anim > 0) {
-          const animSpeed = this.exhaustedTimer > 0 ? 1.85 : 4.2;
+          const animSpeed = this.cooldownTimer > 0 ? 2.4 : 4.2;
           this.boots.anim = Math.max(0, this.boots.anim - dt * animSpeed);
         }
         if (this.shakeTimer > 0) {
@@ -2663,34 +3503,24 @@
 
         if (this.state !== 'PLAYING' || !this.attacker) return;
 
-        const nowSec = performance.now() / 1000;
-        const prevLen = this.rapidActionTimestamps.length;
-        this.rapidActionTimestamps = this.rapidActionTimestamps.filter(
-          (ts) => nowSec - ts <= this.RAPID_WINDOW_SEC
-        );
-        if (this.rapidActionTimestamps.length !== prevLen) {
-          this.refreshStaminaUI();
-        }
-
-        if (this.exhaustedTimer > 0) {
-          this.exhaustedTimer = Math.max(0, this.exhaustedTimer - dt);
-          if (this.exhaustedTimer === 0) {
-            this.rapidActionTimestamps = [];
+        if (this.cooldownTimer > 0) {
+          this.cooldownTimer = Math.max(0, this.cooldownTimer - dt);
+          if (this.cooldownTimer === 0) {
             this.audio.playRecoveredChime();
           }
-          this.refreshStaminaUI();
+          this.refreshChargeUI();
         }
 
         this.updateAttackerSkill(this.attacker, dt);
         this.updateTacticalControlsUI();
 
         const proximity = Math.max(0, Math.min(1, 1 - (this.attacker.t - 0.05) / 0.85));
-        this.bpm = Math.round(96 + proximity * 88 + (this.exhaustedTimer > 0 ? 22 : 0));
+        this.bpm = Math.round(96 + proximity * 88 + (this.cooldownTimer > 0 ? 18 : 0));
 
         const vignette = document.getElementById('tension-vignette');
         if (vignette) {
-          const exhaustBonus = this.exhaustedTimer > 0 ? 0.35 : 0;
-          const vigOp = proximity > 0.42 ? (((proximity - 0.42) / 0.58) * 0.9 + exhaustBonus) : exhaustBonus;
+          const coolBonus = this.cooldownTimer > 0 ? 0.25 : 0;
+          const vigOp = proximity > 0.42 ? (((proximity - 0.42) / 0.58) * 0.9 + coolBonus) : coolBonus;
           vignette.style.opacity = String(Math.min(0.95, vigOp));
         }
 
@@ -2702,9 +3532,8 @@
         }
 
         if (this.attacker.t <= 0.045) {
-          const dict = I18N[this.lang];
           this.audio.playWhistle(2);
-          this.endMatch(dict.goalTitle, dict.reasonGoal, false);
+          this.endMatch('goalTitle', 'reasonGoal', false);
         }
       }
 
@@ -2776,7 +3605,7 @@
           PixelArt.rect(ctx, p.x, p.y, p.size, p.size, p.color);
         });
 
-        const isExhausted = this.exhaustedTimer > 0;
+        const isCoolingDown = this.cooldownTimer > 0;
         PixelArt.drawPOVDefenderBoots(
           ctx,
           W,
@@ -2784,7 +3613,7 @@
           this.breathePhase,
           this.boots.action,
           this.boots.anim,
-          isExhausted,
+          isCoolingDown,
           this.breathePhase
         );
 
@@ -2798,9 +3627,6 @@
         ctx.restore();
       }
 
-      /* Panel izquierdo de PUNTAJE y RÉCORD:
-         - Desktop: lateral izquierdo sobre el césped (x=4, y=117, w=72, h=52)
-         - Móvil: encajado dentro del recorte visible en las gradas izquierdas (x=96..158, y=44..94) */
       drawLeftLateralScoreboard(ctx) {
         const dict = I18N[this.lang];
         const isMobileView = window.innerWidth <= 720;
@@ -2823,17 +3649,14 @@
 
         PixelArt.drawCrispSideText(ctx, dict.sideScoreTitle, cx, y + 3, '#00f0ff', isMobileView ? 7 : 8, 'center');
         const scoreStr = String(this.score).padStart(5, '0');
-        PixelArt.drawCrispSideText(ctx, scoreStr, cx, y + 13, '#ffe600', isMobileView ? 11 : 11, 'center');
+        PixelArt.drawCrispSideText(ctx, scoreStr, cx, y + 13, '#ffe600', 11, 'center');
 
         PixelArt.rect(ctx, x + 5, y + 26, w - 10, 1, '#1e293b');
 
         PixelArt.drawCrispSideText(ctx, dict.sideRecordTitle, cx, y + 29, '#cbd5e1', isMobileView ? 7 : 8, 'center');
-        PixelArt.drawCrispSideText(ctx, `★ ${this.records.bestTackles}`, cx, y + 38, '#00e639', isMobileView ? 10 : 10, 'center');
+        PixelArt.drawCrispSideText(ctx, `★ ${this.records.bestTackles}`, cx, y + 38, '#00e639', 10, 'center');
       }
 
-      /* Panel derecho de TARJETAS y ESTADO FÍSICO:
-         - Desktop: lateral derecho sobre el césped (x=364, y=117, w=72, h=52)
-         - Móvil: encajado dentro del recorte visible en las gradas derechas (x=282..344, y=44..94) */
       drawRightLateralRefereeCardPanel(ctx) {
         const dict = I18N[this.lang];
         const isMobileView = window.innerWidth <= 720;
@@ -2845,12 +3668,10 @@
 
         const hasYellow = this.yellowCards >= 1;
         const isFlashingYellow = this.yellowCardFlashTimer > 0;
-        const isTired = this.exhaustedTimer > 0;
 
         let borderColor = '#475569';
         if (isFlashingYellow) borderColor = '#ffe600';
         else if (hasYellow) borderColor = '#f59e0b';
-        else if (isTired) borderColor = '#ff0055';
 
         PixelArt.rect(ctx, x - 1, y - 1, w + 2, h + 2, '#060812');
         PixelArt.rect(ctx, x, y, w, h, isFlashingYellow ? 'rgba(42, 30, 4, 0.96)' : 'rgba(9, 13, 30, 0.94)');
@@ -2867,40 +3688,29 @@
         const subFontSize = 7;
 
         if (isFlashingYellow) {
-          PixelArt.drawCrispSideText(ctx, dict.sideYellowFlash, cx, y + 3, '#ffffff', topFontSize, 'center');
+          PixelArt.drawCrispSideText(ctx, dict.sideYellowFlash, cx, y + 5, '#ffffff', topFontSize, 'center');
         } else if (hasYellow) {
-          PixelArt.drawCrispSideText(ctx, dict.sideYellowTitle, cx, y + 3, '#ffe600', topFontSize, 'center');
+          PixelArt.drawCrispSideText(ctx, dict.sideYellowTitle, cx, y + 5, '#ffe600', topFontSize, 'center');
         } else {
-          PixelArt.drawCrispSideText(ctx, dict.sideCleanTitle, cx, y + 3, '#00e639', topFontSize, 'center');
+          PixelArt.drawCrispSideText(ctx, dict.sideCleanTitle, cx, y + 5, '#00e639', topFontSize, 'center');
         }
 
         PixelArt.drawRefereeYellowCard(
           ctx,
           cx,
-          y + 23,
-          0.88,
+          y + 26,
+          0.92,
           hasYellow,
           this.yellowCardFlashTimer > 0 ? this.yellowCardFlashTimer : (hasYellow ? 0.5 : 0)
         );
 
-        if (isTired) {
-          const secLeft = this.exhaustedTimer.toFixed(1);
-          PixelArt.drawCrispSideText(ctx, `${dict.sideTiredTitle} ${secLeft}S`, cx, y + 36, '#ff0055', subFontSize, 'center');
-        } else if (hasYellow) {
-          PixelArt.drawCrispSideText(ctx, dict.sideYellowSub, cx, y + 36, '#fca5a5', subFontSize, 'center');
+        if (hasYellow) {
+          PixelArt.drawCrispSideText(ctx, dict.sideYellowSub, cx, y + 40, '#fca5a5', subFontSize, 'center');
         } else {
-          PixelArt.drawCrispSideText(ctx, dict.sideCleanSub, cx, y + 36, '#94a3b8', subFontSize, 'center');
+          PixelArt.drawCrispSideText(ctx, dict.sideCleanSub, cx, y + 40, '#94a3b8', subFontSize, 'center');
         }
-
-        const physText = isTired
-          ? (this.lang === 'es' ? 'SIN AIRE' : 'GASSED')
-          : (this.lang === 'es' ? 'FÍSICO OK' : 'FIT OK');
-        const physCol = isTired ? '#fda4af' : '#38bdf8';
-        PixelArt.drawCrispSideText(ctx, physText, cx, y + 44, physCol, subFontSize, 'center');
       }
 
-      /* Número gigante de barridas exitosas en el centro de las gradas sin marco ni etiquetas,
-         con degradado vertical de blanco puro (#ffffff) a gris claro (#cbd5e1) y borde negro grueso */
       drawMiddleStandTacklesNumber(ctx, W) {
         const text = String(this.successfulTackles);
         const scaleX = 3;
@@ -2936,7 +3746,6 @@
           }
         };
 
-        // Sombra proyectada y contorno negro grueso en los 8 desplazamientos alrededor de cada píxel
         drawGlyphPixels(3, 3, '#060812');
         const outlineOffsets = [
           [-2, -2], [0, -2], [2, -2],
@@ -2950,7 +3759,6 @@
           drawGlyphPixels(outlineOffsets[k][0], outlineOffsets[k][1], '#060812');
         }
 
-        // Relleno con degradado vertical de blanco puro (#ffffff) arriba a gris claro (#cbd5e1) abajo
         const grad = ctx.createLinearGradient(0, startY, 0, startY + totalH);
         grad.addColorStop(0, '#ffffff');
         grad.addColorStop(0.55, '#f1f5f9');
@@ -3016,9 +3824,6 @@
         PixelArt.rect(ctx, 0, 104, W, 8, '#060812');
         PixelArt.rect(ctx, 0, 111, W, 1, kit.shirt2);
 
-        /* Letrero LED: la URL corre en loop continuo y nunca deja huecos. Cada carácter ocupa 6px
-           (glifo de 5px + 1px de separación), así que el desplazamiento se envuelve justo en el ancho
-           de una unidad y el texto se repite las veces necesarias para cubrir todo el ancho del canvas. */
         const tickerUnit = 'PLAY.DEFIEN.DE ★ ';
         const tickerUnitW = tickerUnit.length * 6;
         const tickerFull = tickerUnit.repeat(Math.ceil(W / tickerUnitW) + 2);
@@ -3162,9 +3967,6 @@
 
         const cornerRadiusWorld = 7.5;
         const cornerSteps = 16;
-        /* Tamaño mínimo en pantalla (px) del arco de esquina. En el fondo (arco rival) la perspectiva
-           lo reduce a ~4x1 px y los puntos de 2x2 se fundían en una mancha rellena. Con este mínimo
-           se dibuja solo el contorno (1px) y el interior del arco queda hueco. */
         const cornerMinPxX = 8;
         const cornerMinPxY = 5;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
@@ -3266,57 +4068,50 @@
       }
 
       drawOnPitchStaminaBar(ctx, boxT) {
+        const dict = I18N[this.lang];
         const anchor = this.project(0, boxT);
         const cx = Math.round(anchor.x);
         const barY = Math.round(anchor.y) + 5;
 
-        const segments = this.MAX_RAPID_ACTIONS;
-        const segW = 14;
-        const segH = 5;
-        const segGap = 2;
+        const innerW = 78;
+        const innerH = 5;
         const pad = 2;
-        const innerW = segments * segW + (segments - 1) * segGap;
         const outerW = innerW + pad * 2;
-        const outerH = segH + pad * 2;
+        const outerH = innerH + pad * 2;
         const outerX = cx - Math.floor(outerW / 2);
 
-        const isTired = this.exhaustedTimer > 0;
-        const used = this.rapidActionTimestamps.length;
-        const remaining = isTired ? 0 : Math.max(0, segments - used);
+        const isCoolingDown = this.cooldownTimer > 0;
+        const chargeRatio = isCoolingDown
+          ? Math.max(0, Math.min(1, 1 - (this.cooldownTimer / this.COOLDOWN_DURATION_SEC)))
+          : 1.0;
 
         PixelArt.rect(ctx, outerX - 1, barY - 1, outerW + 2, outerH + 2, '#020617');
-        PixelArt.rect(ctx, outerX, barY, outerW, outerH, '#052e16');
+        PixelArt.rect(ctx, outerX, barY, outerW, outerH, isCoolingDown ? '#1f0812' : '#052e16');
 
-        const borderColor = isTired ? '#ff0055' : (remaining <= 1 ? '#ffe600' : '#bef264');
+        const borderColor = isCoolingDown ? '#ff0055' : '#bef264';
         PixelArt.rect(ctx, outerX, barY, outerW, 1, borderColor);
         PixelArt.rect(ctx, outerX, barY + outerH - 1, outerW, 1, borderColor);
         PixelArt.rect(ctx, outerX, barY, 1, outerH, borderColor);
         PixelArt.rect(ctx, outerX + outerW - 1, barY, 1, outerH, borderColor);
 
-        for (let i = 0; i < segments; i++) {
-          const sx = outerX + pad + i * (segW + segGap);
+        const fillW = Math.round(innerW * chargeRatio);
+        if (fillW > 0) {
+          const sx = outerX + pad;
           const sy = barY + pad;
+          const mainFill = isCoolingDown ? '#fb7185' : '#bef264';
+          const topHighlight = isCoolingDown ? '#fecdd3' : '#ecfccb';
+          const bottomShade = isCoolingDown ? '#e11d48' : '#84cc16';
 
-          if (!isTired && i < remaining) {
-            const mainFill = remaining <= 1 ? '#fde047' : '#bef264';
-            const topHighlight = remaining <= 1 ? '#fef9c3' : '#ecfccb';
-            const bottomShade = remaining <= 1 ? '#eab308' : '#84cc16';
-
-            PixelArt.rect(ctx, sx, sy, segW, segH, mainFill);
-            PixelArt.rect(ctx, sx, sy, segW, 1, topHighlight);
-            PixelArt.rect(ctx, sx, sy + segH - 1, segW, 1, bottomShade);
-          } else if (isTired) {
-            const recoverRatio = 1 - (this.exhaustedTimer / this.EXHAUST_DURATION_SEC);
-            const litCount = Math.floor(recoverRatio * segments);
-            const fillCol = i < litCount ? '#fb7185' : '#2a0815';
-            PixelArt.rect(ctx, sx, sy, segW, segH, fillCol);
-          } else {
-            PixelArt.rect(ctx, sx, sy, segW, segH, '#061a10');
-          }
+          PixelArt.rect(ctx, sx, sy, fillW, innerH, mainFill);
+          PixelArt.rect(ctx, sx, sy, fillW, 1, topHighlight);
+          PixelArt.rect(ctx, sx, sy + innerH - 1, fillW, 1, bottomShade);
         }
 
-        const labelColor = isTired ? '#ff0055' : (remaining <= 1 ? '#ffe600' : '#bef264');
-        PixelArt.drawPixelText(ctx, 'STAMINA', cx, barY + outerH + 2, labelColor, 'center', 0.9, 0.85, true);
+        const labelColor = isCoolingDown ? '#ff0055' : '#bef264';
+        const labelText = isCoolingDown
+          ? `${dict.pitchChargeLabel} ${this.cooldownTimer.toFixed(1)}S`
+          : dict.pitchChargeLabel;
+        PixelArt.drawPixelText(ctx, labelText, cx, barY + outerH + 2, labelColor, 'center', 0.9, 0.85, true);
       }
 
       drawPitchPerimeterAndGoal(ctx) {
